@@ -8,12 +8,9 @@ from fastapi import HTTPException
 from models.knowledge import KnowledgeBase, Document
 from service.embedding_service import generate_embedding
 from service.milvus_service import get_milvus_service
+from service.knowledge_storage import resolve_knowledge_collection
 
 logger = logging.getLogger(__name__)
-
-
-def collection_for_name(name):
-    return f'kb_{name}'.lower().replace(' ', '_')
 
 
 def query_terms(question):
@@ -76,12 +73,6 @@ class LocalKnowledgeService:
         selected = [kb for kb in owned if not requested or str(kb.id) in requested]
         if not selected:
             return []
-        # Legacy uploads use names as collection IDs. Do not read a shared ambiguous name.
-        all_names = self.db.query(KnowledgeBase.id, KnowledgeBase.name).all()
-        for kb in selected:
-            if any(str(other.id) != str(kb.id) and collection_for_name(other.name) == collection_for_name(kb.name)
-                   for other in all_names):
-                raise HTTPException(409, '旧知识库的集合名称存在冲突，请使用唯一名称重新导入文档后检索')
         documents = self.db.query(Document).filter(
             Document.knowledge_base_id.in_([kb.id for kb in selected]),
             Document.user_id == user_id, Document.status == 'completed',
@@ -95,7 +86,7 @@ class LocalKnowledgeService:
 
     def research_scope(self, user_id, knowledge_base_ids=()):
         return [{
-            'collection': collection_for_name(kb.name),
+            'collection': resolve_knowledge_collection(self.db, kb, docs),
             'doc_ids': [hashlib.md5(doc.filename.encode()).hexdigest() for doc in docs],
             'filenames': [doc.filename for doc in docs],
         } for kb, docs in self.resolve_scope(user_id, knowledge_base_ids)]
@@ -110,7 +101,7 @@ class LocalKnowledgeService:
         milvus = get_milvus_service()
         rows, vectors = [], []
         for kb, documents in scopes:
-            collection = collection_for_name(kb.name)
+            collection = resolve_knowledge_collection(self.db, kb, documents, milvus=milvus)
             # Current uploader stores MD5(filename), not the PostgreSQL document UUID.
             allowed = {hashlib.md5(doc.filename.encode()).hexdigest(): doc for doc in documents}
             chunks = milvus.get_scoped_chunks(collection, list(allowed), limit=2048)

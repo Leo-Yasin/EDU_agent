@@ -4,7 +4,7 @@
  */
 
 import { useState, useEffect } from 'react'
-import { Drawer, Spin, Empty, Tag, Typography, message } from 'antd'
+import { Drawer, Spin, Empty, Tag, Typography, Alert, Button } from 'antd'
 import { FileTextOutlined } from '@ant-design/icons'
 import * as knowledgeApi from '@/api/knowledge'
 import type { ChunkInfo } from '@/api/knowledge'
@@ -29,15 +29,32 @@ export default function ChunksDrawer({
   focusIndex,
   onClose,
 }: ChunksDrawerProps) {
-  const [loading, setLoading] = useState(false)
+  const [status, setStatus] = useState<'loading' | 'success' | 'error'>('loading')
+  const [error, setError] = useState('')
+  const [retry, setRetry] = useState(0)
+  const loading = status === 'loading'
   const [chunks, setChunks] = useState<ChunkInfo[]>([])
   const [totalCount, setTotalCount] = useState(0)
 
   useEffect(() => {
-    if (open && kbId && docId) {
-      fetchChunks()
-    }
-  }, [open, kbId, docId])
+    let disposed = false
+    setChunks([])
+    setTotalCount(0)
+    setError('')
+    setStatus('loading')
+    if (!open || !kbId || !docId) return
+    knowledgeApi.getDocumentChunks(kbId, docId).then(({ data }) => {
+      if (disposed) return
+      setChunks(data.chunks)
+      setTotalCount(data.chunk_count)
+      setStatus('success')
+    }).catch((err: any) => {
+      if (disposed) return
+      setError(err?.response?.data?.detail || '读取切片失败，请稍后重试')
+      setStatus('error')
+    })
+    return () => { disposed = true }
+  }, [open, kbId, docId, retry])
 
   useEffect(() => {
     if (!open || loading || focusIndex === undefined || !chunks.length) return
@@ -47,23 +64,7 @@ export default function ChunksDrawer({
     return () => cancelAnimationFrame(frame)
   }, [open, loading, chunks, docId, focusIndex])
 
-  const fetchChunks = async () => {
-    setLoading(true)
-    try {
-      const res = await knowledgeApi.getDocumentChunks(kbId, docId)
-      setChunks(res.data.chunks)
-      setTotalCount(res.data.chunk_count)
-    } catch (error: any) {
-      message.error(error?.response?.data?.detail || '获取切片失败')
-      setChunks([])
-    } finally {
-      setLoading(false)
-    }
-  }
-
   const handleClose = () => {
-    setChunks([])
-    setTotalCount(0)
     onClose()
   }
 
@@ -73,7 +74,7 @@ export default function ChunksDrawer({
         <div className={styles.title}>
           <FileTextOutlined />
           <span className={styles.filename}>{filename}</span>
-          <Tag color="blue">{totalCount} 个切片</Tag>
+          {loading ? <Tag>加载中</Tag> : status === 'success' ? <Tag color="blue">{totalCount} 个切片</Tag> : null}
         </div>
       }
       placement="right"
@@ -87,6 +88,9 @@ export default function ChunksDrawer({
           <Spin size="large" />
           <Text type="secondary">加载切片中...</Text>
         </div>
+      ) : status === 'error' ? (
+        <Alert type="error" showIcon message="切片加载失败" description={error}
+          action={<Button onClick={() => setRetry(value => value + 1)}>重试</Button>} />
       ) : chunks.length === 0 ? (
         <Empty description="暂无切片数据" />
       ) : (

@@ -4,7 +4,7 @@
 """知识库相关模型"""
 import uuid
 from datetime import datetime
-from sqlalchemy import Column, String, Text, DateTime, ForeignKey, Integer, BigInteger
+from sqlalchemy import Column, String, Text, DateTime, ForeignKey, Integer, BigInteger, Index
 from sqlalchemy.dialects.postgresql import UUID
 from sqlalchemy.orm import relationship
 
@@ -14,10 +14,12 @@ from core.database import Base
 class KnowledgeBase(Base):
     """知识库模型"""
     __tablename__ = "knowledge_bases"
+    __table_args__ = (Index('uq_knowledge_bases_vector_collection', 'vector_collection', unique=True),)
 
     id = Column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
     user_id = Column(UUID(as_uuid=True), ForeignKey("users.id", ondelete="CASCADE"))
     name = Column(String(255), nullable=False)
+    vector_collection = Column(String(255), nullable=True)
     description = Column(Text)
     document_count = Column(Integer, default=0)
     created_at = Column(DateTime, default=datetime.utcnow)

@@ -254,6 +254,12 @@ class MilvusService:
             "num_entities": collection.num_entities,
         }
 
+    def collection_exists(self, collection_name: str) -> bool:
+        return utility.has_collection(collection_name)
+
+    def list_collections(self) -> List[str]:
+        return utility.list_collections()
+
     def get_scoped_chunks(self, collection_name: str, doc_ids: List[str], limit: int = 2048):
         """Read only completed documents authorized by the caller's database scope."""
         if not doc_ids or not utility.has_collection(collection_name):

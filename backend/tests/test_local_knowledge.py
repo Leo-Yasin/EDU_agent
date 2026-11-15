@@ -31,14 +31,14 @@ def chunk(index, content, doc_id='book', **extra):
 class LocalRetrievalTests(unittest.TestCase):
     def setUp(self):
         self.user = uuid4()
-        self.kb = Obj(id=uuid4(), name='Test Book', user_id=self.user)
+        self.kb = Obj(id=uuid4(), name='Test Book', user_id=self.user, vector_collection='kb_test_book')
         self.doc = Obj(id=uuid4(), filename='教材.pdf', knowledge_base_id=self.kb.id)
         self.db = MagicMock()
         self.owned_query, self.names_query, self.documents_query = MagicMock(), MagicMock(), MagicMock()
         self.owned_query.filter.return_value.all.return_value = [self.kb]
         self.names_query.all.return_value = [self.kb]
         self.documents_query.filter.return_value.all.return_value = [self.doc]
-        self.db.query.side_effect = [self.owned_query, self.names_query, self.documents_query]
+        self.db.query.side_effect = [self.owned_query, self.documents_query]
 
     def test_scope_uses_upload_collection_and_filename_hash_and_completed_owner_filter(self):
         scope = LocalKnowledgeService(self.db).research_scope(self.user, [str(self.kb.id)])
@@ -57,12 +57,10 @@ class LocalRetrievalTests(unittest.TestCase):
         milvus.assert_not_called()
         self.assertEqual(self.db.query.call_count, 1)
 
-    def test_legacy_collection_collision_fails_closed(self):
-        other = Obj(id=uuid4(), name='test_book')
-        self.names_query.all.return_value = [self.kb, other]
-        with self.assertRaises(HTTPException) as error:
-            LocalKnowledgeService(self.db).resolve_scope(self.user)
-        self.assertEqual(error.exception.status_code, 409)
+    def test_renaming_display_name_keeps_local_and_hybrid_storage_scope(self):
+        self.kb.name = '人教版教材'
+        scope = LocalKnowledgeService(self.db).research_scope(self.user)
+        self.assertEqual(scope[0]['collection'], 'kb_test_book')
 
     def test_retrieval_rejects_stale_doc_ids_and_returns_real_pg_source_links(self):
         doc_hash = hashlib.md5(self.doc.filename.encode()).hexdigest()

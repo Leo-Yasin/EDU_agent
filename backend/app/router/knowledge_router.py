@@ -4,8 +4,10 @@
 """知识库管理路由"""
 import os
 import shutil
+import hashlib
+import logging
 from typing import List
-from uuid import UUID
+from uuid import UUID, uuid4
 from fastapi import APIRouter, Depends, HTTPException, status, UploadFile, File, BackgroundTasks
 from sqlalchemy.orm import Session
 
@@ -13,6 +15,8 @@ from core.database import get_db
 from models.knowledge import KnowledgeBase, Document
 from models.user import User
 from router.auth_router import get_current_user_required
+from service.knowledge_storage import collection_for_kb, resolve_knowledge_collection
+from service.milvus_service import get_milvus_service
 from schemas.knowledge import (
     KnowledgeBaseCreate,
     KnowledgeBaseUpdate,
@@ -23,6 +27,7 @@ from schemas.knowledge import (
 )
 
 router = APIRouter(prefix="/knowledge-bases", tags=["知识库管理"])
+logger = logging.getLogger(__name__)
 
 # 文件上传目录
 UPLOAD_DIR = "/tmp/knowledge_uploads"
@@ -72,8 +77,8 @@ def doc_to_response(doc: Document) -> DocumentResponse:
     )
 
 
-async def process_document(document_id: str, file_path: str, kb_name: str, db_session_factory):
-    """后台处理文档（使用 DocMind 解析、向量化、存储到ES）"""
+async def process_document(document_id: str, file_path: str, collection_name: str, db_session_factory):
+    """后台处理文档，使用上传时确定的集合，避免改名影响处理中任务。"""
     from service.docmind_service import process_document_with_docmind
 
     # 创建新的数据库会话
@@ -89,14 +94,11 @@ async def process_document(document_id: str, file_path: str, kb_name: str, db_se
         db.commit()
 
         try:
-            # 使用知识库名称作为ES索引名
-            index_name = f"kb_{kb_name}".lower().replace(" ", "_")
-
             # 使用 DocMind 处理文档
             result = process_document_with_docmind(
                 file_path=file_path,
                 file_name=doc.filename,
-                index_name=index_name,
+                index_name=collection_name,
             )
 
             if result["success"]:
@@ -152,9 +154,12 @@ async def create_knowledge_base(
             detail="已存在同名知识库"
         )
 
+    kb_uuid = uuid4()
     kb = KnowledgeBase(
+        id=kb_uuid,
         user_id=current_user.id,
         name=kb_data.name,
+        vector_collection=collection_for_kb(kb_uuid),
         description=kb_data.description,
     )
     db.add(kb)
@@ -244,6 +249,13 @@ async def update_knowledge_base(
                 status_code=status.HTTP_400_BAD_REQUEST,
                 detail="已存在同名知识库"
             )
+        if kb_data.name != kb.name and not kb.vector_collection:
+            documents = db.query(Document).filter(
+                Document.knowledge_base_id == kb.id,
+                Document.user_id == current_user.id,
+                Document.status == 'completed',
+            ).all()
+            resolve_knowledge_collection(db, kb, documents)
         kb.name = kb_data.name
 
     if kb_data.description is not None:
@@ -323,6 +335,13 @@ async def upload_document(
             detail=f"不支持的文件类型: {ext}，支持的类型: {', '.join(ALLOWED_EXTENSIONS)}"
         )
 
+    documents = db.query(Document).filter(
+        Document.knowledge_base_id == kb.id,
+        Document.user_id == current_user.id,
+        Document.status == 'completed',
+    ).all()
+    collection_name = resolve_knowledge_collection(db, kb, documents)
+
     # 保存文件到临时目录
     file_path = os.path.join(UPLOAD_DIR, f"{kb_uuid}_{file.filename}")
     try:
@@ -363,7 +382,7 @@ async def upload_document(
         process_document,
         str(doc.id),
         file_path,
-        kb.name,
+        collection_name,
         SessionLocal
     )
 
@@ -417,8 +436,6 @@ async def get_document_chunks(
     db: Session = Depends(get_db),
 ):
     """获取文档的所有切片"""
-    from service.milvus_service import get_milvus_service
-
     try:
         kb_uuid = UUID(kb_id)
         doc_uuid = UUID(doc_id)
@@ -443,7 +460,8 @@ async def get_document_chunks(
     # 获取文档
     doc = db.query(Document).filter(
         Document.id == doc_uuid,
-        Document.knowledge_base_id == kb_uuid
+        Document.knowledge_base_id == kb_uuid,
+        Document.user_id == current_user.id,
     ).first()
 
     if not doc:
@@ -458,18 +476,24 @@ async def get_document_chunks(
             detail="文档尚未处理完成"
         )
 
-    # 从 Milvus 获取切片
-    collection_name = f"kb_{kb.name}".lower().replace(" ", "_")
-    print(f"[get_document_chunks] 查询切片: collection={collection_name}, filename={doc.filename}")
-
     try:
         milvus = get_milvus_service()
-        chunks = milvus.get_chunks_by_filename(collection_name, doc.filename)
-        print(f"[get_document_chunks] 找到 {len(chunks)} 个切片")
-    except Exception as e:
-        print(f"[get_document_chunks] Milvus 查询失败: {e}")
-        # 返回空结果而不是报错
-        chunks = []
+        documents = db.query(Document).filter(
+            Document.knowledge_base_id == kb.id, Document.user_id == current_user.id,
+            Document.status == 'completed',
+        ).all()
+        collection_name = resolve_knowledge_collection(db, kb, documents, milvus=milvus)
+        doc_hash = hashlib.md5(doc.filename.encode()).hexdigest()
+        chunks = milvus.get_scoped_chunks(collection_name, [doc_hash], limit=max(doc.chunk_count or 0, 2048))
+        chunks = sorted((chunk for chunk in chunks if chunk.get('doc_id') == doc_hash
+                         and chunk.get('filename') == doc.filename), key=lambda chunk: chunk['chunk_index'])
+        if not chunks and doc.chunk_count:
+            raise HTTPException(409, '文档记录存在，但对应向量集合中未找到切片，请检查 Milvus 数据卷与集合')
+    except HTTPException:
+        raise
+    except Exception:
+        logger.exception('Failed to read document chunks: %s', doc.id)
+        raise HTTPException(503, '知识库切片读取失败，请检查 Milvus 服务连接后重试')
 
     return {
         "document_id": str(doc.id),

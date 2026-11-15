@@ -33,6 +33,8 @@ from models import (
 
 # 创建所有数据表（如果不存在）
 Base.metadata.create_all(bind=engine)
+from core.knowledge_schema import ensure_knowledge_storage_schema
+ensure_knowledge_storage_schema(engine)
 
 
 @asynccontextmanager
