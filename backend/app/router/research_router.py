@@ -4,7 +4,7 @@
 from typing import Dict, Any, Optional, Literal
 from fastapi import APIRouter, Depends, HTTPException, Query
 from fastapi.responses import StreamingResponse
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 from starlette.status import HTTP_200_OK, HTTP_400_BAD_REQUEST, HTTP_500_INTERNAL_SERVER_ERROR
 import logging
 
@@ -35,6 +35,7 @@ class ResearchRequest(BaseModel):
     session_id: Optional[str] = None  # 会话 ID（用于检查点保存）
     max_iterations: Optional[int] = 3
     kb_name: Optional[str] = None  # 本地知识库名称
+    knowledge_base_ids: list[str] = Field(default_factory=list, max_length=50)
     search_web: Optional[bool] = None  # 是否搜索网络 (兼容旧版)
     search_local: Optional[bool] = None  # 是否搜索本地知识库 (兼容旧版)
     search_modes: Optional[list] = None  # 搜索模式: ['web', 'local'] (新版)
@@ -104,6 +105,15 @@ async def stream_research(
     Returns:
         流式响应，包含研究过程和结果的 SSE 格式数据
     """
+    if request.get_search_local() and not request.get_search_web():
+        raise HTTPException(400, '仅本地检索请使用知识库问答入口，无需启动深度研究')
+    local_scope = []
+    if request.get_search_local():
+        if current_user is None:
+            raise HTTPException(401, '本地知识库检索需要登录')
+        from service.local_knowledge_service import LocalKnowledgeService
+        local_scope = LocalKnowledgeService(db).research_scope(current_user.id, request.knowledge_base_ids)
+
     history = []
     if current_user is not None:
         history = load_conversation_history(db, current_user.id, request.session_id, request.query)
@@ -124,7 +134,8 @@ async def stream_research(
                     user_id=str(current_user.id) if current_user else None,
                     kb_name=request.kb_name,
                     search_web=search_web,
-                    search_local=search_local
+                    search_local=search_local,
+                    local_scope=local_scope,
                 ):
                     yield event
             except Exception as e:

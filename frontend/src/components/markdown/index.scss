@@ -21,21 +21,43 @@
     white-space: pre;
   }
 
+  .markdown-table-scroll {
+    max-width: 100%;
+    overflow-x: auto;
+    margin: 1em 0;
+    border: 1px solid var(--edu-border, #e3e3d8);
+    border-radius: 10px;
+  }
+
   table {
-    background-color: white;
+    width: 100%;
+    background-color: var(--edu-paper, #fffefb);
     border-collapse: collapse;
     border-spacing: 0;
-    border-radius: 6px;
+    font-size: 0.95em;
+    line-height: 1.7;
 
-    &,
     td,
     th {
-      border: 1px solid #ddd;
+      min-width: 6em;
+      padding: 10px 14px;
+      border: 1px solid var(--edu-border, #e3e3d8);
+      vertical-align: top;
+      overflow-wrap: anywhere;
     }
 
-    td,
     th {
-      padding: 8px 12px;
+      background-color: var(--edu-sage, #e9eee3);
+      color: var(--edu-ink, #303c34);
+      font-weight: 600;
+    }
+
+    th:not([align]) {
+      text-align: left;
+    }
+
+    tbody tr:nth-child(even) {
+      background-color: var(--edu-bg, #f7f5ef);
     }
   }
 

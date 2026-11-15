@@ -6,12 +6,13 @@
 import IconFile from '@/assets/component/file.svg'
 import IconSend from '@/assets/component/send.svg'
 import { deviceActions, deviceState, SearchMode } from '@/store/device'
-import { Button, Input, Space, Dropdown, Checkbox, Tag } from 'antd'
+import { Button, Input, Space, Dropdown, Checkbox, Tag, Select, message } from 'antd'
 import { CloseOutlined, FileOutlined, LoadingOutlined, SyncOutlined, CheckCircleOutlined, SearchOutlined, DownOutlined } from '@ant-design/icons'
 import classNames from 'classnames'
-import { PropsWithChildren, useState, useRef } from 'react'
+import { PropsWithChildren, useState, useRef, useEffect } from 'react'
 import { useSnapshot } from 'valtio'
 import { Attachment } from '@/api/session'
+import { getKnowledgeBases, type KnowledgeBase } from '@/api/knowledge'
 import './index.scss'
 
 export interface AttachmentInfo {
@@ -48,6 +49,25 @@ export default function ComSender(
   const device = useSnapshot(deviceState)
   const fileInputRef = useRef<HTMLInputElement>(null)
 
+  const [knowledgeBases, setKnowledgeBases] = useState<KnowledgeBase[]>([])
+  const [knowledgeLoading, setKnowledgeLoading] = useState(false)
+  const [knowledgeError, setKnowledgeError] = useState(false)
+  const localSelected = (device.searchModes as SearchMode[]).includes('local')
+  useEffect(() => {
+    if (!localSelected) return
+    let disposed = false
+    setKnowledgeLoading(true)
+    setKnowledgeError(false)
+    getKnowledgeBases().then(({ data }) => {
+      if (disposed) return
+      setKnowledgeBases(data)
+      deviceActions.setKnowledgeBaseIds((deviceState.knowledgeBaseIds || []).filter(id => data.some(kb => kb.id === id)))
+    }).catch(() => { if (!disposed) setKnowledgeError(true) }).finally(() => {
+      if (!disposed) setKnowledgeLoading(false)
+    })
+    return () => { disposed = true }
+  }, [localSelected])
+
   async function send() {
     if (loading) return
     if (!value && attachments.length === 0) return
@@ -57,6 +77,10 @@ export default function ComSender(
       .filter(att => att.status === 'completed')
       .map(att => att.id)
 
+    if (localSelected && !device.searchModes.includes('web') && completedAttachmentIds.length) {
+      message.info('请先将附件导入知识库，或关闭本地知识库进行附件问答。')
+      return
+    }
     setValue('')
     await onSend?.(value, completedAttachmentIds.length > 0 ? completedAttachmentIds : undefined)
   }
@@ -189,6 +213,18 @@ export default function ComSender(
                 >
                   本地知识库
                 </Checkbox>
+                {localSelected && <div style={{ padding: '8px 12px', width: 250 }}>
+                  <div style={{ fontSize: 12, marginBottom: 8, color: 'var(--edu-muted)' }}>检索范围</div>
+                  <Select mode="multiple" allowClear maxTagCount="responsive" style={{ width: '100%' }}
+                    placeholder="全部我的知识库" loading={knowledgeLoading}
+                    value={[...(device.knowledgeBaseIds || [])]}
+                    options={knowledgeBases.map(kb => ({ label: kb.name, value: kb.id }))}
+                    onChange={deviceActions.setKnowledgeBaseIds}
+                    getPopupContainer={trigger => trigger.parentElement!}
+                    notFoundContent={knowledgeError ? '加载失败，请稍后重试' : '尚无知识库，请先创建并上传文档'}
+                  />
+                  <div style={{ fontSize: 11, marginTop: 8, color: 'var(--edu-muted)' }}>仅选本地：直接依据文档回答；勾选网络：深度研究。</div>
+                </div>}
               </div>
             )}
           >

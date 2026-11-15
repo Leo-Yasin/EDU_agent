@@ -297,7 +297,8 @@ class DeepResearchGraph:
         resume: bool = False,
         user_id: str = None,
         search_web: bool = True,
-        search_local: bool = False
+        search_local: bool = False,
+        local_scope: list = None,
     ) -> AsyncGenerator[Dict[str, Any], None]:
         """
         执行研究流程（流式输出）
@@ -345,6 +346,10 @@ class DeepResearchGraph:
 
         # 存储 user_id 用于检查点
         state["_user_id"] = user_id
+        if local_scope is not None:
+            state["local_knowledge_scope"] = local_scope
+        else:
+            state.setdefault("local_knowledge_scope", [])
 
         # 始终使用手写版本执行（支持实时SSE流式输出）
         # LangGraph 版本会批量处理消息，无法实现实时流式输出

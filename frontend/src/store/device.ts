@@ -15,6 +15,7 @@ const state = proxyWithPersist({
   getStorage: () => storage,
   persistStrategies: {
     searchModes: PersistStrategy.SingleFile,
+    knowledgeBaseIds: PersistStrategy.SingleFile,
   },
   migrations: {
     // 从 v0 迁移: useDeepsearch -> searchModes
@@ -27,6 +28,7 @@ const state = proxyWithPersist({
 
   initialState: {
     chatting: false,
+    knowledgeBaseIds: [] as string[],
     // 搜索模式: 'web' = 深度搜索(网络), 'local' = 本地知识库
     searchModes: [] as SearchMode[],
   },
@@ -35,6 +37,9 @@ const state = proxyWithPersist({
 const actions = {
   setChatting(chatting: boolean) {
     state.chatting = chatting
+  },
+  setKnowledgeBaseIds(ids: string[]) {
+    state.knowledgeBaseIds = ids
   },
   setSearchModes(modes: SearchMode[]) {
     state.searchModes = modes

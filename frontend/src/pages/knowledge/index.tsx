@@ -34,7 +34,7 @@ import {
 import { useSnapshot } from 'valtio'
 import { knowledgeState, knowledgeActions, KnowledgeBase, KBDocument } from '@/store/knowledge'
 import { authState } from '@/store/auth'
-import { useNavigate } from 'react-router-dom'
+import { useNavigate, useSearchParams } from 'react-router-dom'
 import dayjs from 'dayjs'
 import relativeTime from 'dayjs/plugin/relativeTime'
 import 'dayjs/locale/zh-cn'
@@ -56,6 +56,10 @@ const STATUS_MAP: Record<string, { color: string; text: string }> = {
 
 export default function KnowledgePage() {
   const navigate = useNavigate()
+  const [searchParams] = useSearchParams()
+  const sourceKbId = searchParams.get('kb_id')
+  const sourceDocId = searchParams.get('doc_id')
+  const focusChunk = searchParams.has('chunk_index') ? Number(searchParams.get('chunk_index')) : undefined
   const { knowledgeBases, currentKnowledgeBase, loading, uploading } = useSnapshot(knowledgeState)
   const { isLoggedIn } = useSnapshot(authState)
   const [createModalOpen, setCreateModalOpen] = useState(false)
@@ -85,6 +89,19 @@ export default function KnowledgePage() {
       }
     }
   }, [isLoggedIn])
+
+  useEffect(() => {
+    if (!isLoggedIn || !sourceKbId || !sourceDocId) return
+    let disposed = false
+    knowledgeActions.fetchKnowledgeBase(sourceKbId).then(kb => {
+      if (disposed) return
+      const doc = kb.documents.find(doc => doc.id === sourceDocId)
+      if (!doc) { message.info('引用的文档已不存在'); return }
+      setSelectedDoc({ id: doc.id, filename: doc.filename })
+      setChunksDrawerOpen(true)
+    }).catch(() => { if (!disposed) message.error('无法打开引用文档，请确认文档仍存在且有访问权限') })
+    return () => { disposed = true }
+  }, [isLoggedIn, sourceKbId, sourceDocId])
 
   // Polling for document status updates
   useEffect(() => {
@@ -521,6 +538,7 @@ export default function KnowledgePage() {
         kbId={currentKnowledgeBase?.id || ''}
         docId={selectedDoc?.id || ''}
         filename={selectedDoc?.filename || ''}
+        focusIndex={Number.isInteger(focusChunk) ? focusChunk : undefined}
         onClose={handleCloseChunksDrawer}
       />
     </div>

@@ -14,6 +14,7 @@ import { uniqueId } from 'lodash-es'
 import { Alert, message, message as toast } from 'antd'
 import { mergeResearchHistory, restoreResearchView } from './restore-history'
 import { ResearchStreamCapture } from './research-stream'
+import { resolveChatMode } from './chat-mode'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useParams } from 'react-router-dom'
 import { proxy, useSnapshot } from 'valtio'
@@ -230,7 +231,7 @@ export default function Index() {
   }, [])
 
   const sendChat = useCallback(
-    async (target: API.ChatItem, message: string, attachmentIds?: string[]) => {
+    async (target: API.ChatItem, message: string, attachmentIds?: string[], modes: string[] = [...deviceState.searchModes], knowledgeBaseIds = [...(deviceState.knowledgeBaseIds || [])]) => {
       setCurrentChatItem(target)
       target.loading = true
       let historySaved = false
@@ -241,7 +242,12 @@ export default function Index() {
           res = await api.session.deepsearch({
             query: message,
             session_id: id,  // 传递会话 ID 用于检查点保存
-            search_modes: deviceState.searchModes as string[],  // 传递搜索模式
+            search_modes: modes as string[],
+            knowledge_base_ids: knowledgeBaseIds,  // 传递搜索模式
+          })
+        } else if (resolveChatMode(modes) === 'knowledge') {
+          res = await api.session.knowledgeChat({
+            session_id: id!, question: message, knowledge_base_ids: knowledgeBaseIds,
           })
         } else if (attachmentIds && attachmentIds.length > 0) {
           // 使用带附件的聊天接口
@@ -249,11 +255,15 @@ export default function Index() {
             session_id: id!,
             question: message,
             attachment_ids: attachmentIds,
+            search_knowledge: false,
+            search_web: false,
           })
         } else {
           res = await api.session.chat({
             session_id: id!,
             question: message,
+            search_knowledge: false,
+            search_web: false,
           })
         }
 
@@ -1110,6 +1120,13 @@ export default function Index() {
     async (message: string, attachmentIds?: string[]) => {
       if (loadingRef.current) return
       if (!message && (!attachmentIds || attachmentIds.length === 0)) return
+      const modes = [...deviceState.searchModes] as string[]
+      const mode = resolveChatMode(modes)
+      const knowledgeBaseIds = [...(deviceState.knowledgeBaseIds || [])]
+      if (mode === 'knowledge' && attachmentIds?.length) {
+        toast.info('请先将附件导入知识库，或关闭本地知识库进行附件问答。')
+        return
+      }
       setHistoryNotice('')
 
       chat.list.push({
@@ -1122,7 +1139,7 @@ export default function Index() {
       chat.list.push({
         id: createChatId(),
         role: ChatRole.Assistant,
-        type: (deviceState.searchModes as string[]).length > 0 ? ChatType.Deepsearch : ChatType.Normal,
+        type: mode === 'research' ? ChatType.Deepsearch : ChatType.Normal,
         content: '',
       })
       scrollToBottom()
@@ -1143,7 +1160,7 @@ export default function Index() {
 
       const target = chat.list[chat.list.length - 1]
 
-      const historySaved = await sendChat(target, message || '请分析附件内容', attachmentIds)
+      const historySaved = await sendChat(target, message || '请分析附件内容', attachmentIds, modes, knowledgeBaseIds)
 
       // 保存助手回复到数据库
       // Merge the browser's captured assets into the same persisted reply, even if
@@ -1154,7 +1171,7 @@ export default function Index() {
             role: 'assistant',
             content: target.content,
             thinking: target.think,
-            references_data: { references: target.reference || [], research_snapshot: target.researchSnapshot, research_reply_to: questionId, chat_type: target.type === ChatType.Deepsearch ? 'deepsearch' : 'normal' },
+            references_data: { references: target.reference || [], research_snapshot: target.researchSnapshot, research_reply_to: questionId, chat_type: target.type === ChatType.Deepsearch ? 'deepsearch' : mode === 'knowledge' ? 'knowledge' : 'normal' },
           })
         } catch (e) {
           console.error('Failed to save assistant message:', e)
@@ -1262,7 +1279,7 @@ export default function Index() {
   useEffect(() => {
     if (id === initialTransportId.current && ctx?.data?.message && !hasSentInitialMessage.current) {
       hasSentInitialMessage.current = true
-      send(ctx.data.message)
+      send(ctx.data.message, ctx.data.attachmentIds)
     }
   }, [id, ctx, send])
 

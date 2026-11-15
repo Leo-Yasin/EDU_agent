@@ -595,7 +595,7 @@ URL: {url}
 
             # 本地知识库搜索
             if search_local:
-                local_results = await self._execute_local_search(query)
+                local_results = await self._execute_local_search(query, state=state)
                 all_results.extend(local_results)
 
                 if local_results:
@@ -1002,7 +1002,7 @@ URL: {url}
 
         return self.parse_json_response(response)
 
-    async def _execute_local_search(self, query: str, top_k: int = 10) -> List[Dict]:
+    async def _execute_local_search(self, query: str, top_k: int = 10, state: Dict = None) -> List[Dict]:
         """
         执行本地知识库搜索 - 使用 Milvus 向量检索
 
@@ -1017,6 +1017,9 @@ URL: {url}
             self.logger.warning("Milvus service not available for local search")
             return []
 
+        if not (state or {}).get("local_knowledge_scope"):
+            return []
+
         try:
             # 生成查询向量
             query_vector = generate_embedding(query)
@@ -1026,12 +1029,15 @@ URL: {url}
 
             self.logger.info(f"Executing local knowledge base search: {query[:50]}...")
 
-            # 搜索所有知识库（collection_name = "knowledge_base"）
-            results = self.milvus_service.search(
-                collection_name="knowledge_base",
-                query_vector=query_vector,
-                top_k=top_k
-            )
+            # The router derives this scope from the authenticated user's completed uploads.
+            results = []
+            for scope in (state or {}).get("local_knowledge_scope", []):
+                hits = self.milvus_service.search(
+                    collection_name=scope['collection'], query_vector=query_vector,
+                    top_k=top_k, doc_ids=scope['doc_ids'],
+                )
+                results.extend(hit for hit in hits if hit.get('filename') in scope['filenames'])
+            results = sorted(results, key=lambda hit: hit.get('score', 0), reverse=True)[:top_k]
 
             # 格式化结果为与网络搜索一致的格式
             formatted_results = []

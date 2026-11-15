@@ -124,4 +124,10 @@ class ChatWithAttachmentsRequest(BaseModel):
     question: str = Field(..., description="用户问题")
     attachment_ids: Optional[List[str]] = Field(None, description="附件ID列表")
     search_knowledge: bool = Field(True, description="是否搜索知识库")
-    search_web: bool = Field(True, description="是否搜索网络") 
+    search_web: bool = Field(True, description="是否搜索网络")
+
+
+class KnowledgeChatRequest(BaseModel):
+    session_id: Optional[str] = None
+    question: str = Field(..., min_length=1, max_length=10000)
+    knowledge_base_ids: List[str] = Field(default_factory=list, max_length=50)

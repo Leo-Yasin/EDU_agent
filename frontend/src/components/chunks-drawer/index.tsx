@@ -18,6 +18,7 @@ interface ChunksDrawerProps {
   docId: string
   filename: string
   onClose: () => void
+  focusIndex?: number
 }
 
 export default function ChunksDrawer({
@@ -25,6 +26,7 @@ export default function ChunksDrawer({
   kbId,
   docId,
   filename,
+  focusIndex,
   onClose,
 }: ChunksDrawerProps) {
   const [loading, setLoading] = useState(false)
@@ -36,6 +38,14 @@ export default function ChunksDrawer({
       fetchChunks()
     }
   }, [open, kbId, docId])
+
+  useEffect(() => {
+    if (!open || loading || focusIndex === undefined || !chunks.length) return
+    const frame = requestAnimationFrame(() => {
+      document.getElementById(`knowledge-chunk-${docId}-${focusIndex}`)?.scrollIntoView({ block: 'center' })
+    })
+    return () => cancelAnimationFrame(frame)
+  }, [open, loading, chunks, docId, focusIndex])
 
   const fetchChunks = async () => {
     setLoading(true)
@@ -81,8 +91,8 @@ export default function ChunksDrawer({
         <Empty description="暂无切片数据" />
       ) : (
         <div className={styles.chunkList}>
-          {chunks.map((chunk, index) => (
-            <div key={chunk.index} className={styles.chunkItem}>
+          {chunks.map((chunk) => (
+            <div key={chunk.index} id={`knowledge-chunk-${docId}-${chunk.index}`} className={styles.chunkItem} style={chunk.index === focusIndex ? { outline: '2px solid var(--edu-green)' } : undefined}>
               <div className={styles.chunkHeader}>
                 <Tag color="purple">#{chunk.index + 1}</Tag>
                 <Text type="secondary" className={styles.charCount}>
@@ -91,7 +101,7 @@ export default function ChunksDrawer({
               </div>
               <Paragraph
                 className={styles.chunkContent}
-                ellipsis={{ rows: 6, expandable: true, symbol: '展开' }}
+                ellipsis={chunk.index === focusIndex ? false : { rows: 6, expandable: true, symbol: '展开' }}
               >
                 {chunk.content}
               </Paragraph>

@@ -12,9 +12,10 @@ from core.database import get_db
 from models.chat import ChatAttachment
 from service import DocumentService, WebSearchService, ChatService, SessionService, ServiceConfig
 from service.retrieval_service import retrieve_content
-from router.auth_router import get_current_user
+from router.auth_router import get_current_user, get_current_user_required
 from service.conversation_context import load_conversation_history, trim_history
 from schemas import ChatRequest, LegacySessionResponse, ChatWithAttachmentsRequest
+from schemas.chat import KnowledgeChatRequest
 
 # Create router instance
 router = APIRouter(prefix="/chat", tags=["chat"])
@@ -321,3 +322,29 @@ async def chat_completion_with_attachments(
         generate_response(),
         media_type="text/event-stream"
     )
+
+
+@router.post("/knowledge")
+def knowledge_chat(
+    request: KnowledgeChatRequest,
+    db: Session = Depends(get_db),
+    current_user = Depends(get_current_user_required),
+    services: Dict[str, Any] = Depends(get_services),
+):
+    """Direct, authenticated local-document QA. No research agents or web search."""
+    from service.local_knowledge_service import LocalKnowledgeService
+    history = load_conversation_history(db, current_user.id, request.session_id, request.question)
+    try:
+        references = LocalKnowledgeService(db).retrieve(
+            request.question, current_user.id, request.knowledge_base_ids, history,
+        )
+    except HTTPException:
+        raise
+    except Exception:
+        import logging
+        logging.getLogger(__name__).exception('Local knowledge retrieval failed')
+        raise HTTPException(503, '本地知识库检索失败，请检查 Milvus 服务和文档入库状态')
+    return StreamingResponse(services['chat_service'].get_chat_completion(
+        session_id=None, question=request.question, retrieved_content=references,
+        history_messages=history, knowledge_only=True,
+    ), media_type='text/event-stream')

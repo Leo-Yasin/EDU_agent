@@ -3,6 +3,7 @@
 
 """Milvus 向量存储服务"""
 import os
+import json
 from typing import List, Dict, Any, Optional
 from pymilvus import (
     connections,
@@ -128,6 +129,7 @@ class MilvusService:
         query_vector: List[float],
         top_k: int = 5,
         kb_id: Optional[str] = None,
+        doc_ids: Optional[List[str]] = None,
     ) -> List[Dict[str, Any]]:
         """
         向量搜索
@@ -149,7 +151,14 @@ class MilvusService:
         collection.load()
 
         # 构建过滤表达式
-        expr = f'kb_id == "{kb_id}"' if kb_id else None
+        filters = []
+        if kb_id:
+            filters.append(f'kb_id == {json.dumps(kb_id, ensure_ascii=False)}')
+        if doc_ids is not None:
+            if not doc_ids:
+                return []
+            filters.append('doc_id in ' + json.dumps(doc_ids))
+        expr = ' and '.join(filters) or None
 
         # 搜索参数
         search_params = {
@@ -245,6 +254,18 @@ class MilvusService:
             "num_entities": collection.num_entities,
         }
 
+    def get_scoped_chunks(self, collection_name: str, doc_ids: List[str], limit: int = 2048):
+        """Read only completed documents authorized by the caller's database scope."""
+        if not doc_ids or not utility.has_collection(collection_name):
+            return []
+        collection = Collection(collection_name)
+        collection.load()
+        return collection.query(
+            expr='doc_id in ' + json.dumps(doc_ids),
+            output_fields=["id", "doc_id", "kb_id", "filename", "content", "chunk_index"],
+            limit=limit, timeout=15,
+        )
+
     def get_chunks_by_filename(
         self,
         collection_name: str,
@@ -271,7 +292,7 @@ class MilvusService:
             collection.load()
 
             # 查询表达式
-            expr = f'filename == "{filename}"'
+            expr = f'filename == {json.dumps(filename, ensure_ascii=False)}'
 
             results = collection.query(
                 expr=expr,

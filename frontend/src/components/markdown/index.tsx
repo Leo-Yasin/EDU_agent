@@ -18,6 +18,11 @@ export default function Markdown(props: {
   const html = useMemo(() => {
     const renderer = new Renderer()
 
+    // Keep wide GFM tables scrollable without expanding the chat column.
+    renderer.table = function (token) {
+      return `<div class="markdown-table-scroll" role="region" aria-label="表格，可横向滚动" tabindex="0">${Renderer.prototype.table.call(this, token)}</div>`
+    }
+
     // 自定义图片渲染：只渲染有效的图片 URL，隐藏无效的图片引用
     renderer.image = ({ href, title, text }: { href: string; title: string | null; text: string }) => {
       // 只渲染 base64 data URL 或有效的 http(s) URL
@@ -33,7 +38,7 @@ export default function Markdown(props: {
       extensions: props.extensions,
     })
     const html = marked.parse(props.value ?? '', {
-      gfm: false,
+      gfm: true,
       renderer,
     })
 

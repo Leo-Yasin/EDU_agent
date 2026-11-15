@@ -69,7 +69,7 @@ const 来源 = (props: { item: API.ChatItem }) => {
                 ? (item.title.length > 40 ? item.title.slice(0, 40) + '...' : item.title)
                 : (item.content ? (item.content.slice(0, 40) + '...') : (item.hostname || '知识库来源'))
               // 确保链接有效
-              const validLink = item.link && item.link.startsWith('http') ? item.link : undefined
+              const validLink = item.link && (item.link.startsWith('http') || item.link.startsWith('/knowledge?')) ? item.link : undefined
               return (
                 <div
                   key={`knowledge-${index}-${item.id}`}
@@ -430,9 +430,9 @@ export function Result(props: {
         },
         renderer(token) {
           const index = this.parser.parseInline(token.index)
-          const id = Number(index) + 1
+          const id = Number(index)
           const target = item.reference?.find((item) => item.id === id)
-          return `<a class="refrence-token" href="${target?.link || 'javascript: void 0'}" target="${target?.link ? '_blank' : '_self'}">[${Number(index) + 1}]</a>`
+          return `<a class="refrence-token" href="${target?.link || 'javascript: void 0'}" target="${target?.link ? '_blank' : '_self'}">[${id}]</a>`
         },
       },
     ],

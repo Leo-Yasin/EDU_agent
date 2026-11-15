@@ -92,7 +92,8 @@ class DeepResearchV2Service:
         resume: bool = False,
         user_id: Optional[str] = None,
         search_web: bool = True,
-        search_local: bool = False
+        search_local: bool = False,
+        local_scope: Optional[list] = None,
     ) -> AsyncGenerator[str, None]:
         """
         执行深度研究（SSE 流式输出）
@@ -126,7 +127,8 @@ class DeepResearchV2Service:
                 resume=resume,
                 user_id=user_id,
                 search_web=search_web,
-                search_local=search_local
+                search_local=search_local,
+                local_scope=local_scope,
             ):
                 artifacts.observe(event)
                 if event.get("type") == "research_complete":

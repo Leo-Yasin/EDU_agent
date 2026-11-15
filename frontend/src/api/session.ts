@@ -112,6 +112,8 @@ export function chat(
   params: {
     session_id: string
     question: string
+    search_knowledge?: boolean
+    search_web?: boolean
   },
   options?: AxiosRequestConfig,
 ) {
@@ -126,10 +128,17 @@ export function chat(
   })
 }
 
+export function knowledgeChat(params: { session_id: string; question: string; knowledge_base_ids?: string[] }) {
+  return request.post<ReadableStream>('/chat/knowledge', params, {
+    headers: { Accept: 'text/event-stream' }, responseType: 'stream', adapter: 'fetch', loading: false,
+  })
+}
+
 export function deepsearch(
   params: {
     query: string
     session_id?: string
+    knowledge_base_ids?: string[]
     search_modes?: string[]  // 搜索模式: 'web' = 网络搜索, 'local' = 本地知识库
   },
   options?: AxiosRequestConfig,
@@ -206,6 +215,8 @@ export function chatWithAttachments(
   params: {
     session_id: string
     question: string
+    search_knowledge?: boolean
+    search_web?: boolean
     attachment_ids?: string[]
   },
   options?: AxiosRequestConfig,
