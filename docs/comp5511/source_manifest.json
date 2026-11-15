@@ -1,0 +1,5320 @@
+[
+  {
+    "path": "backend/app/__init__.py",
+    "lines": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "role": "Python 包标记/公开符号导出；空文件不承载业务逻辑",
+    "symbols": []
+  },
+  {
+    "path": "backend/app/app_main.py",
+    "lines": 104,
+    "sha256": "f9d86bfa065c15bfd17a125c5980a27c9f5edd2af25084286ad3b6dd3e6c6a48",
+    "role": "FastAPI 应用、路由注册、启动采集与生命周期",
+    "symbols": [
+      {
+        "name": "lifespan",
+        "line": 38
+      },
+      {
+        "name": "hello_world",
+        "line": 93
+      }
+    ]
+  },
+  {
+    "path": "backend/app/config/__init__.py",
+    "lines": 28,
+    "sha256": "f765079579cfb71949a277de283acc883f4aa54c6cdbe8a9b557f62219b3d617",
+    "role": "Python 包标记/公开符号导出；空文件不承载业务逻辑",
+    "symbols": []
+  },
+  {
+    "path": "backend/app/config/industry_config.py",
+    "lines": 167,
+    "sha256": "afcf356a5e498762f83be783d408383d73d3749fb4595f9c7758bb26c31f550a",
+    "role": "行业名称、新闻/招标/研究关键词目录",
+    "symbols": [
+      {
+        "name": "IndustryConfig",
+        "line": 15
+      },
+      {
+        "name": "get_industry_config",
+        "line": 131
+      },
+      {
+        "name": "get_all_industries",
+        "line": 153
+      }
+    ]
+  },
+  {
+    "path": "backend/app/config/llm_config.py",
+    "lines": 212,
+    "sha256": "f10cf990fb7622a754693a7991f5e86d8bcfa38d9912baa082a69f52d03027df",
+    "role": "模型/API 环境配置与研究参数；配置存在不等于处处使用",
+    "symbols": [
+      {
+        "name": "AgentModelConfig",
+        "line": 26
+      },
+      {
+        "name": "AgentsConfig",
+        "line": 41
+      },
+      {
+        "name": "ResearchConfig",
+        "line": 87
+      },
+      {
+        "name": "LLMConfig",
+        "line": 106
+      },
+      {
+        "name": "get_config",
+        "line": 172
+      },
+      {
+        "name": "reload_config",
+        "line": 180
+      },
+      {
+        "name": "get_agent_model",
+        "line": 188
+      },
+      {
+        "name": "get_default_model",
+        "line": 193
+      },
+      {
+        "name": "print_config",
+        "line": 199
+      },
+      {
+        "name": "to_dict",
+        "line": 32
+      },
+      {
+        "name": "get_agent_config",
+        "line": 131
+      },
+      {
+        "name": "to_dict",
+        "line": 143
+      }
+    ]
+  },
+  {
+    "path": "backend/app/config/stock_mapping.py",
+    "lines": 147,
+    "sha256": "977f2372ca095102fcb6011e5b94c31a473860c86ca3de62c21fb3d44e0e46ea",
+    "role": "行业公司名称与股票代码映射数据",
+    "symbols": [
+      {
+        "name": "get_stock_code",
+        "line": 120
+      },
+      {
+        "name": "find_company_in_query",
+        "line": 133
+      }
+    ]
+  },
+  {
+    "path": "backend/app/core/__init__.py",
+    "lines": 29,
+    "sha256": "b12b3f0e7f510451b5fda59c56b837d3126adcb8d5c54161a3c9bafcc615b265",
+    "role": "Python 包标记/公开符号导出；空文件不承载业务逻辑",
+    "symbols": []
+  },
+  {
+    "path": "backend/app/core/database.py",
+    "lines": 31,
+    "sha256": "68bc7acdff400078748da467bd6eee19e9ee588c279af7323a36e982f322ace2",
+    "role": "SQLAlchemy engine/session/Base 与请求级数据库会话",
+    "symbols": [
+      {
+        "name": "get_db",
+        "line": 25
+      }
+    ]
+  },
+  {
+    "path": "backend/app/core/redis_client.py",
+    "lines": 108,
+    "sha256": "d8e788655ebb41d3ed750bd7d11ebc720bc0745ac452588444b61dd6d231a1c8",
+    "role": "Redis 连接、缓存和取消相关基础操作",
+    "symbols": [
+      {
+        "name": "get_redis_client",
+        "line": 24
+      },
+      {
+        "name": "RedisCache",
+        "line": 29
+      },
+      {
+        "name": "__init__",
+        "line": 32
+      },
+      {
+        "name": "get",
+        "line": 35
+      },
+      {
+        "name": "set",
+        "line": 46
+      },
+      {
+        "name": "delete",
+        "line": 55
+      },
+      {
+        "name": "exists",
+        "line": 64
+      },
+      {
+        "name": "set_session",
+        "line": 72
+      },
+      {
+        "name": "get_session",
+        "line": 77
+      },
+      {
+        "name": "delete_session",
+        "line": 82
+      },
+      {
+        "name": "add_to_list",
+        "line": 87
+      },
+      {
+        "name": "get_list",
+        "line": 97
+      }
+    ]
+  },
+  {
+    "path": "backend/app/core/security.py",
+    "lines": 67,
+    "sha256": "4287d56f9fb8f9e60ad8435f33a71beef472475ad3abd09cbbcb8c6f3366a238",
+    "role": "密码散列、JWT 与用户身份依赖",
+    "symbols": [
+      {
+        "name": "Token",
+        "line": 18
+      },
+      {
+        "name": "TokenData",
+        "line": 24
+      },
+      {
+        "name": "verify_password",
+        "line": 30
+      },
+      {
+        "name": "get_password_hash",
+        "line": 38
+      },
+      {
+        "name": "create_access_token",
+        "line": 45
+      },
+      {
+        "name": "decode_token",
+        "line": 57
+      }
+    ]
+  },
+  {
+    "path": "backend/app/Dockerfile",
+    "lines": 27,
+    "sha256": "5f438a14a671b3dc2fe55f1af5a6aaaed883b5781d961962c2faacdfdf646cf5",
+    "role": "后端容器镜像和 uvicorn 入口",
+    "symbols": []
+  },
+  {
+    "path": "backend/app/models/__init__.py",
+    "lines": 26,
+    "sha256": "10c3970a374ddde761a6a3189321280d4cab73cc9db703f033fab86083e7e959",
+    "role": "Python 包标记/公开符号导出；空文件不承载业务逻辑",
+    "symbols": []
+  },
+  {
+    "path": "backend/app/models/chat.py",
+    "lines": 88,
+    "sha256": "3b0f47a2db580de1958536be1399ebc3d487d567984811224235871f68de1740",
+    "role": "会话/消息/附件/记忆 SQLAlchemy 表与关系",
+    "symbols": [
+      {
+        "name": "ChatAttachment",
+        "line": 14
+      },
+      {
+        "name": "ChatSession",
+        "line": 37
+      },
+      {
+        "name": "ChatMessage",
+        "line": 55
+      },
+      {
+        "name": "LongTermMemory",
+        "line": 73
+      }
+    ]
+  },
+  {
+    "path": "backend/app/models/industry_data.py",
+    "lines": 134,
+    "sha256": "bff21c4ad325c6a0dc9ef84aa52054329e08a59dc333341c80955a4d907bc058",
+    "role": "行业统计/公司/政策 SQLAlchemy 表与关系",
+    "symbols": [
+      {
+        "name": "IndustryStats",
+        "line": 20
+      },
+      {
+        "name": "CompanyData",
+        "line": 53
+      },
+      {
+        "name": "PolicyData",
+        "line": 96
+      },
+      {
+        "name": "to_dict",
+        "line": 39
+      },
+      {
+        "name": "to_dict",
+        "line": 83
+      },
+      {
+        "name": "to_dict",
+        "line": 125
+      }
+    ]
+  },
+  {
+    "path": "backend/app/models/knowledge.py",
+    "lines": 50,
+    "sha256": "043163264c28c614260f87771da777192601ee587fa1de85430b892f7d658ee8",
+    "role": "知识库与文档 SQLAlchemy 表与关系",
+    "symbols": [
+      {
+        "name": "KnowledgeBase",
+        "line": 14
+      },
+      {
+        "name": "Document",
+        "line": 31
+      }
+    ]
+  },
+  {
+    "path": "backend/app/models/news.py",
+    "lines": 111,
+    "sha256": "b7b55ca27833ed87c44a8e923585929f4dbfe15dc9b2e43fb986754ec2a8ea86",
+    "role": "新闻与采集 SQLAlchemy 表与关系",
+    "symbols": [
+      {
+        "name": "IndustryNews",
+        "line": 15
+      },
+      {
+        "name": "BiddingInfo",
+        "line": 52
+      },
+      {
+        "name": "NewsCollectionTask",
+        "line": 89
+      },
+      {
+        "name": "to_dict",
+        "line": 34
+      },
+      {
+        "name": "to_dict",
+        "line": 71
+      },
+      {
+        "name": "to_dict",
+        "line": 102
+      }
+    ]
+  },
+  {
+    "path": "backend/app/models/research.py",
+    "lines": 53,
+    "sha256": "d92a49313f85bc02dce978baa1ce12cbc947a276b68e9179996229db85cc6b9e",
+    "role": "研究检查点 SQLAlchemy 表与关系",
+    "symbols": [
+      {
+        "name": "ResearchCheckpoint",
+        "line": 14
+      },
+      {
+        "name": "to_dict",
+        "line": 35
+      }
+    ]
+  },
+  {
+    "path": "backend/app/models/user.py",
+    "lines": 31,
+    "sha256": "54d8392fe0a15ff785ab319e00e7ff9cc0761a665398527f13f705420ee901b3",
+    "role": "用户 SQLAlchemy 表与关系",
+    "symbols": [
+      {
+        "name": "User",
+        "line": 14
+      }
+    ]
+  },
+  {
+    "path": "backend/app/requirements.txt",
+    "lines": 42,
+    "sha256": "c5ffb284d761fd5e12ed6cf4ebb96a5a538cd6815433661108dfb4319b587165",
+    "role": "Python 依赖清单；两份清单需要合并验证",
+    "symbols": []
+  },
+  {
+    "path": "backend/app/router/__init__.py",
+    "lines": 10,
+    "sha256": "9715f4f12afce0d640acf0c0dc7be6e582e7c059dbc2bbf26919f0b817e048d9",
+    "role": "Python 包标记/公开符号导出；空文件不承载业务逻辑",
+    "symbols": []
+  },
+  {
+    "path": "backend/app/router/attachment_router.py",
+    "lines": 279,
+    "sha256": "576107a0111a159f5115d4d30e2e33aefc15409a23085a1deb8eea2b9e4000a0",
+    "role": "attachment API：请求模型、依赖、服务调用与响应",
+    "symbols": [
+      {
+        "name": "get_file_extension",
+        "line": 35
+      },
+      {
+        "name": "attachment_to_response",
+        "line": 40
+      },
+      {
+        "name": "process_attachment",
+        "line": 55
+      },
+      {
+        "name": "upload_attachment",
+        "line": 113
+      },
+      {
+        "name": "get_attachment",
+        "line": 191
+      },
+      {
+        "name": "get_session_attachments",
+        "line": 216
+      },
+      {
+        "name": "delete_attachment",
+        "line": 249
+      }
+    ]
+  },
+  {
+    "path": "backend/app/router/auth_router.py",
+    "lines": 232,
+    "sha256": "836b97899a36ca4217418785a943c1dc870d36c44506a9d87cca09644ab72322",
+    "role": "登录注册身份 API：请求模型、依赖、服务调用与响应",
+    "symbols": [
+      {
+        "name": "get_user_by_username",
+        "line": 31
+      },
+      {
+        "name": "get_user_by_email",
+        "line": 36
+      },
+      {
+        "name": "get_user_by_id",
+        "line": 41
+      },
+      {
+        "name": "authenticate_user",
+        "line": 46
+      },
+      {
+        "name": "get_current_user",
+        "line": 59
+      },
+      {
+        "name": "get_current_user_required",
+        "line": 78
+      },
+      {
+        "name": "register",
+        "line": 110
+      },
+      {
+        "name": "login",
+        "line": 151
+      },
+      {
+        "name": "login_for_token",
+        "line": 181
+      },
+      {
+        "name": "get_me",
+        "line": 205
+      },
+      {
+        "name": "change_password",
+        "line": 211
+      },
+      {
+        "name": "logout",
+        "line": 230
+      }
+    ]
+  },
+  {
+    "path": "backend/app/router/chat_router.py",
+    "lines": 314,
+    "sha256": "2af277ef316f402a7e35dad5a4cc81ba7e682b3c58e3d37288da50a373766858",
+    "role": "chat API：请求模型、依赖、服务调用与响应",
+    "symbols": [
+      {
+        "name": "get_services",
+        "line": 21
+      },
+      {
+        "name": "create_session",
+        "line": 39
+      },
+      {
+        "name": "chat_completion",
+        "line": 60
+      },
+      {
+        "name": "chat_completion_v2",
+        "line": 130
+      },
+      {
+        "name": "chat_completion_with_attachments",
+        "line": 213
+      },
+      {
+        "name": "generate_response",
+        "line": 86
+      },
+      {
+        "name": "generate_response",
+        "line": 156
+      },
+      {
+        "name": "generate_response",
+        "line": 254
+      }
+    ]
+  },
+  {
+    "path": "backend/app/router/database_router.py",
+    "lines": 257,
+    "sha256": "7e587c2bd2753e477760d1a85c35513c23fbeed66b1edc8703d04817f15330c4",
+    "role": "数据库浏览/问数 API：请求模型、依赖、服务调用与响应",
+    "symbols": [
+      {
+        "name": "TableInfo",
+        "line": 23
+      },
+      {
+        "name": "ColumnInfo",
+        "line": 31
+      },
+      {
+        "name": "IndexInfo",
+        "line": 40
+      },
+      {
+        "name": "TableSchema",
+        "line": 46
+      },
+      {
+        "name": "TableDataResponse",
+        "line": 54
+      },
+      {
+        "name": "QueryRequest",
+        "line": 64
+      },
+      {
+        "name": "QueryResponse",
+        "line": 70
+      },
+      {
+        "name": "Text2SQLRequest",
+        "line": 77
+      },
+      {
+        "name": "Text2SQLResponse",
+        "line": 83
+      },
+      {
+        "name": "get_tables",
+        "line": 99
+      },
+      {
+        "name": "get_table_schema",
+        "line": 117
+      },
+      {
+        "name": "get_table_data",
+        "line": 147
+      },
+      {
+        "name": "execute_query",
+        "line": 179
+      },
+      {
+        "name": "text2sql_query",
+        "line": 204
+      }
+    ]
+  },
+  {
+    "path": "backend/app/router/document_router.py",
+    "lines": 259,
+    "sha256": "472940a9d78cc35caefa9eb3e150420aef7d49e08f2a5729ab03be9dd039a72a",
+    "role": "document API：请求模型、依赖、服务调用与响应",
+    "symbols": [
+      {
+        "name": "get_document_service",
+        "line": 25
+      },
+      {
+        "name": "upload_document",
+        "line": 38
+      },
+      {
+        "name": "get_document_list",
+        "line": 110
+      },
+      {
+        "name": "delete_documents",
+        "line": 179
+      },
+      {
+        "name": "retrieve_documents",
+        "line": 222
+      }
+    ]
+  },
+  {
+    "path": "backend/app/router/knowledge_router.py",
+    "lines": 538,
+    "sha256": "e667675c9f88db1140c4b4744cd450cadc24f4d857598c30253675a2d4fe6449",
+    "role": "知识库与文档 API：请求模型、依赖、服务调用与响应",
+    "symbols": [
+      {
+        "name": "get_file_extension",
+        "line": 42
+      },
+      {
+        "name": "kb_to_response",
+        "line": 47
+      },
+      {
+        "name": "doc_to_response",
+        "line": 59
+      },
+      {
+        "name": "process_document",
+        "line": 75
+      },
+      {
+        "name": "get_knowledge_bases",
+        "line": 124
+      },
+      {
+        "name": "create_knowledge_base",
+        "line": 137
+      },
+      {
+        "name": "get_knowledge_base",
+        "line": 168
+      },
+      {
+        "name": "update_knowledge_base",
+        "line": 209
+      },
+      {
+        "name": "delete_knowledge_base",
+        "line": 259
+      },
+      {
+        "name": "upload_document",
+        "line": 290
+      },
+      {
+        "name": "get_documents",
+        "line": 379
+      },
+      {
+        "name": "get_document_chunks",
+        "line": 413
+      },
+      {
+        "name": "delete_document",
+        "line": 489
+      }
+    ]
+  },
+  {
+    "path": "backend/app/router/memory_router.py",
+    "lines": 257,
+    "sha256": "672b22351531da47e5d64a3b6af11548034994697ad846321684c597117265e2",
+    "role": "长期记忆 API：请求模型、依赖、服务调用与响应",
+    "symbols": [
+      {
+        "name": "MemoryResponse",
+        "line": 23
+      },
+      {
+        "name": "MemoryListResponse",
+        "line": 36
+      },
+      {
+        "name": "MemorySearchRequest",
+        "line": 42
+      },
+      {
+        "name": "MemorySearchResult",
+        "line": 48
+      },
+      {
+        "name": "CreateMemoryRequest",
+        "line": 57
+      },
+      {
+        "name": "get_memories",
+        "line": 65
+      },
+      {
+        "name": "get_memory",
+        "line": 97
+      },
+      {
+        "name": "search_memories",
+        "line": 133
+      },
+      {
+        "name": "create_memory_from_session",
+        "line": 158
+      },
+      {
+        "name": "delete_memory",
+        "line": 222
+      },
+      {
+        "name": "get_memory_context",
+        "line": 245
+      },
+      {
+        "name": "Config",
+        "line": 32
+      }
+    ]
+  },
+  {
+    "path": "backend/app/router/news_router.py",
+    "lines": 229,
+    "sha256": "a34ee27cb5adb2cb34cf151fc470288beb2fc89f0ae21d3029ee3846533c3bca",
+    "role": "新闻与采集 API：请求模型、依赖、服务调用与响应",
+    "symbols": [
+      {
+        "name": "NewsListResponse",
+        "line": 23
+      },
+      {
+        "name": "CollectionResponse",
+        "line": 31
+      },
+      {
+        "name": "get_news_list",
+        "line": 41
+      },
+      {
+        "name": "get_bidding_list",
+        "line": 66
+      },
+      {
+        "name": "get_all_stats",
+        "line": 98
+      },
+      {
+        "name": "trigger_collection",
+        "line": 114
+      },
+      {
+        "name": "get_scheduler_status",
+        "line": 167
+      },
+      {
+        "name": "check_data_status",
+        "line": 181
+      },
+      {
+        "name": "list_industries",
+        "line": 200
+      },
+      {
+        "name": "get_industry",
+        "line": 214
+      },
+      {
+        "name": "run_collection",
+        "line": 128
+      }
+    ]
+  },
+  {
+    "path": "backend/app/router/research_router.py",
+    "lines": 515,
+    "sha256": "13a8badfa021f28eeea23ac3d357bfff5c372751ab4990ae03155336e5067f47",
+    "role": "research API：请求模型、依赖、服务调用与响应",
+    "symbols": [
+      {
+        "name": "ResearchRequest",
+        "line": 28
+      },
+      {
+        "name": "get_research_service",
+        "line": 64
+      },
+      {
+        "name": "get_research_service_v2",
+        "line": 75
+      },
+      {
+        "name": "stream_research",
+        "line": 81
+      },
+      {
+        "name": "stream_research_get",
+        "line": 153
+      },
+      {
+        "name": "test_wizard_endpoint",
+        "line": 228
+      },
+      {
+        "name": "cancel_research",
+        "line": 314
+      },
+      {
+        "name": "is_research_cancelled",
+        "line": 335
+      },
+      {
+        "name": "clear_cancel_flag",
+        "line": 350
+      },
+      {
+        "name": "get_checkpoint",
+        "line": 364
+      },
+      {
+        "name": "get_full_checkpoint",
+        "line": 387
+      },
+      {
+        "name": "list_checkpoints",
+        "line": 415
+      },
+      {
+        "name": "delete_checkpoint",
+        "line": 440
+      },
+      {
+        "name": "resume_research",
+        "line": 463
+      },
+      {
+        "name": "Config",
+        "line": 39
+      },
+      {
+        "name": "get_search_web",
+        "line": 51
+      },
+      {
+        "name": "get_search_local",
+        "line": 57
+      },
+      {
+        "name": "generate_sse",
+        "line": 131
+      },
+      {
+        "name": "generate_sse",
+        "line": 205
+      },
+      {
+        "name": "generate_sse_v2",
+        "line": 108
+      },
+      {
+        "name": "generate_sse_v2",
+        "line": 185
+      },
+      {
+        "name": "generate_sse",
+        "line": 493
+      }
+    ]
+  },
+  {
+    "path": "backend/app/router/search_router.py",
+    "lines": 69,
+    "sha256": "ab95ea7a929f85b6d4933b4696618f7ce25d665943b5f9c5c2e5bcfd5ec7b12f",
+    "role": "search API：请求模型、依赖、服务调用与响应",
+    "symbols": [
+      {
+        "name": "get_web_search_service",
+        "line": 14
+      },
+      {
+        "name": "web_search",
+        "line": 20
+      }
+    ]
+  },
+  {
+    "path": "backend/app/router/session_router.py",
+    "lines": 298,
+    "sha256": "518d7627f542da91063eeb735c88f0a5798e278af9c4feeabdea6905b5b1db03",
+    "role": "会话和消息 API：请求模型、依赖、服务调用与响应",
+    "symbols": [
+      {
+        "name": "session_to_response",
+        "line": 27
+      },
+      {
+        "name": "message_to_response",
+        "line": 39
+      },
+      {
+        "name": "get_sessions",
+        "line": 54
+      },
+      {
+        "name": "create_session",
+        "line": 82
+      },
+      {
+        "name": "get_session",
+        "line": 101
+      },
+      {
+        "name": "update_session",
+        "line": 143
+      },
+      {
+        "name": "delete_session",
+        "line": 181
+      },
+      {
+        "name": "get_messages",
+        "line": 212
+      },
+      {
+        "name": "add_message",
+        "line": 248
+      }
+    ]
+  },
+  {
+    "path": "backend/app/schemas/__init__.py",
+    "lines": 83,
+    "sha256": "348edcbdbd68859e6622c52a20f4ff919f21491e3818fb45ab4b56d54cb49de8",
+    "role": "Python 包标记/公开符号导出；空文件不承载业务逻辑",
+    "symbols": []
+  },
+  {
+    "path": "backend/app/schemas/chat.py",
+    "lines": 127,
+    "sha256": "89fb2e58ffdcf6b4644b48b12106a44d5bb606fc414671102e9b11383a8238bc",
+    "role": "chat Pydantic 请求/响应字段定义",
+    "symbols": [
+      {
+        "name": "SessionCreate",
+        "line": 9
+      },
+      {
+        "name": "SessionUpdate",
+        "line": 15
+      },
+      {
+        "name": "MessageCreate",
+        "line": 20
+      },
+      {
+        "name": "MessageResponse",
+        "line": 29
+      },
+      {
+        "name": "SessionResponse",
+        "line": 44
+      },
+      {
+        "name": "SessionWithMessagesResponse",
+        "line": 57
+      },
+      {
+        "name": "LegacySessionResponse",
+        "line": 63
+      },
+      {
+        "name": "ChatRequest",
+        "line": 71
+      },
+      {
+        "name": "RetrievedDocument",
+        "line": 79
+      },
+      {
+        "name": "ChatResponse",
+        "line": 90
+      },
+      {
+        "name": "AttachmentResponse",
+        "line": 99
+      },
+      {
+        "name": "AttachmentListResponse",
+        "line": 115
+      },
+      {
+        "name": "ChatWithAttachmentsRequest",
+        "line": 121
+      },
+      {
+        "name": "Config",
+        "line": 40
+      },
+      {
+        "name": "Config",
+        "line": 53
+      },
+      {
+        "name": "Config",
+        "line": 111
+      }
+    ]
+  },
+  {
+    "path": "backend/app/schemas/document.py",
+    "lines": 64,
+    "sha256": "4c88adadea07c4f16808804fd601776b408c7dd01284a70b2605f01a82047a54",
+    "role": "document Pydantic 请求/响应字段定义",
+    "symbols": [
+      {
+        "name": "DeleteDocumentsRequest",
+        "line": 8
+      },
+      {
+        "name": "RetrieveDocumentsRequest",
+        "line": 13
+      },
+      {
+        "name": "DocumentResponse",
+        "line": 19
+      },
+      {
+        "name": "ProcessingDetails",
+        "line": 37
+      },
+      {
+        "name": "UploadDocumentResponse",
+        "line": 44
+      },
+      {
+        "name": "DocumentListResponse",
+        "line": 54
+      },
+      {
+        "name": "DeleteDocumentsResponse",
+        "line": 60
+      }
+    ]
+  },
+  {
+    "path": "backend/app/schemas/knowledge.py",
+    "lines": 67,
+    "sha256": "a50c26a0d6e14438092eda7a960c86b35fea219b0e42880bd0afc5cc60aff5cf",
+    "role": "知识库与文档 Pydantic 请求/响应字段定义",
+    "symbols": [
+      {
+        "name": "KnowledgeBaseCreate",
+        "line": 12
+      },
+      {
+        "name": "KnowledgeBaseUpdate",
+        "line": 18
+      },
+      {
+        "name": "KnowledgeBaseResponse",
+        "line": 24
+      },
+      {
+        "name": "DocumentResponse",
+        "line": 39
+      },
+      {
+        "name": "DocumentUploadResponse",
+        "line": 56
+      },
+      {
+        "name": "KnowledgeBaseWithDocuments",
+        "line": 65
+      },
+      {
+        "name": "Config",
+        "line": 33
+      },
+      {
+        "name": "Config",
+        "line": 52
+      }
+    ]
+  },
+  {
+    "path": "backend/app/schemas/search.py",
+    "lines": 38,
+    "sha256": "c035ab214d287aa51c9723e3c17586a52c4d9c53bf687e352d8d9a0545e501fd",
+    "role": "search Pydantic 请求/响应字段定义",
+    "symbols": [
+      {
+        "name": "WebSearchRequest",
+        "line": 8
+      },
+      {
+        "name": "SearchResultItem",
+        "line": 18
+      },
+      {
+        "name": "WebSearchResponse",
+        "line": 32
+      }
+    ]
+  },
+  {
+    "path": "backend/app/schemas/user.py",
+    "lines": 55,
+    "sha256": "475e7fcc5815a620a43f29d903038d9145b93513e528fc7055c233716aec79f8",
+    "role": "user Pydantic 请求/响应字段定义",
+    "symbols": [
+      {
+        "name": "UserBase",
+        "line": 11
+      },
+      {
+        "name": "UserCreate",
+        "line": 17
+      },
+      {
+        "name": "UserLogin",
+        "line": 22
+      },
+      {
+        "name": "UserResponse",
+        "line": 28
+      },
+      {
+        "name": "UserInDB",
+        "line": 38
+      },
+      {
+        "name": "TokenResponse",
+        "line": 45
+      },
+      {
+        "name": "PasswordChange",
+        "line": 52
+      },
+      {
+        "name": "Config",
+        "line": 34
+      }
+    ]
+  },
+  {
+    "path": "backend/app/scripts/init_industry_data.py",
+    "lines": 247,
+    "sha256": "a7bf13348a89a83bfe622ff1b63b237f160dd953ba0c4c7c3d84da0f1f010fbf",
+    "role": "创建行业表并在无数据时填充示例",
+    "symbols": [
+      {
+        "name": "create_tables",
+        "line": 25
+      },
+      {
+        "name": "insert_sample_data",
+        "line": 32
+      },
+      {
+        "name": "main",
+        "line": 232
+      }
+    ]
+  },
+  {
+    "path": "backend/app/scripts/seed_industry_data.py",
+    "lines": 293,
+    "sha256": "98e9d572302e717fae8bcecb0263da7e119d769274b66736833957e617508c9f",
+    "role": "先清空行业表再写样例；不是只读测试",
+    "symbols": [
+      {
+        "name": "seed_industry_stats",
+        "line": 18
+      },
+      {
+        "name": "seed_company_data",
+        "line": 66
+      },
+      {
+        "name": "seed_policy_data",
+        "line": 100
+      },
+      {
+        "name": "main",
+        "line": 257
+      }
+    ]
+  },
+  {
+    "path": "backend/app/scripts/test_deep_research_v2.py",
+    "lines": 309,
+    "sha256": "0468f9cfdac120588163e2cb02e7d0545f1cf118fb9c78e82a57d886efcb1875",
+    "role": "调用真实 API 的 Agent/流程烟测，非已跑过的质量基准",
+    "symbols": [
+      {
+        "name": "test_full_workflow",
+        "line": 34
+      },
+      {
+        "name": "test_individual_agents",
+        "line": 202
+      },
+      {
+        "name": "main",
+        "line": 282
+      }
+    ]
+  },
+  {
+    "path": "backend/app/service/__init__.py",
+    "lines": 38,
+    "sha256": "7cb6f7ba7f25f3849ed7c043d6095dcecc4ccad76fb4ebae14dbe6ede0639934",
+    "role": "Python 包标记/公开符号导出；空文件不承载业务逻辑",
+    "symbols": []
+  },
+  {
+    "path": "backend/app/service/bidding_service.py",
+    "lines": 340,
+    "sha256": "46013b2589ad1a25e1f68e5733a2e130d5ff646c3c9e86e3dbf9834c0b9ccfa8",
+    "role": "招标 API 请求、额度/错误与结果适配",
+    "symbols": [
+      {
+        "name": "BidInfo",
+        "line": 14
+      },
+      {
+        "name": "BiddingService",
+        "line": 62
+      },
+      {
+        "name": "get_bidding_service",
+        "line": 335
+      },
+      {
+        "name": "from_dict",
+        "line": 25
+      },
+      {
+        "name": "to_dict",
+        "line": 36
+      },
+      {
+        "name": "format_display",
+        "line": 47
+      },
+      {
+        "name": "__init__",
+        "line": 75
+      },
+      {
+        "name": "search_win_bids",
+        "line": 81
+      },
+      {
+        "name": "search_bids",
+        "line": 102
+      },
+      {
+        "name": "search_bid_notices",
+        "line": 132
+      },
+      {
+        "name": "get_bid_detail",
+        "line": 153
+      },
+      {
+        "name": "_search",
+        "line": 207
+      },
+      {
+        "name": "format_results",
+        "line": 311
+      }
+    ]
+  },
+  {
+    "path": "backend/app/service/chart_generator.py",
+    "lines": 524,
+    "sha256": "bf853af4280bc9c099532ab18a1c9dd1615e2198574e25e2a16c773a22c7ca59",
+    "role": "旧工具链 ECharts 图表与表格配置",
+    "symbols": [
+      {
+        "name": "ChartType",
+        "line": 24
+      },
+      {
+        "name": "ChartConfig",
+        "line": 34
+      },
+      {
+        "name": "ChartGenerator",
+        "line": 44
+      },
+      {
+        "name": "create_chart_generator",
+        "line": 522
+      },
+      {
+        "name": "__init__",
+        "line": 68
+      },
+      {
+        "name": "generate",
+        "line": 78
+      },
+      {
+        "name": "generate_line_chart",
+        "line": 113
+      },
+      {
+        "name": "generate_bar_chart",
+        "line": 194
+      },
+      {
+        "name": "generate_pie_chart",
+        "line": 280
+      },
+      {
+        "name": "generate_scatter_chart",
+        "line": 350
+      },
+      {
+        "name": "generate_table",
+        "line": 406
+      },
+      {
+        "name": "_parse_series_data",
+        "line": 448
+      },
+      {
+        "name": "_parse_pie_data",
+        "line": 476
+      },
+      {
+        "name": "_parse_scatter_data",
+        "line": 500
+      },
+      {
+        "name": "merge_configs",
+        "line": 515
+      }
+    ]
+  },
+  {
+    "path": "backend/app/service/chat_service.py",
+    "lines": 378,
+    "sha256": "46c6679c4373d4d608b63f8195c1166143cdf7a584ac543afc0c8cfa1b70f661",
+    "role": "普通聊天上下文、重排、模型流式回答与 Redis 历史",
+    "symbols": [
+      {
+        "name": "ChatService",
+        "line": 21
+      },
+      {
+        "name": "__init__",
+        "line": 24
+      },
+      {
+        "name": "retrieve_from_knowledge_base",
+        "line": 42
+      },
+      {
+        "name": "retrieve_from_web",
+        "line": 84
+      },
+      {
+        "name": "rerank_similarity",
+        "line": 139
+      },
+      {
+        "name": "rerank_documents",
+        "line": 175
+      },
+      {
+        "name": "get_chat_completion",
+        "line": 242
+      }
+    ]
+  },
+  {
+    "path": "backend/app/service/chat_service_v2.py",
+    "lines": 118,
+    "sha256": "45240bb9d34e71cb6007c0e70cab5771add61361d178c45a9a774085e15431c5",
+    "role": "政策检索增强的聊天子类；当前主聊天工厂未实例化",
+    "symbols": [
+      {
+        "name": "ChatServiceV2",
+        "line": 13
+      },
+      {
+        "name": "__init__",
+        "line": 16
+      },
+      {
+        "name": "retrieve_from_policy_documents",
+        "line": 30
+      }
+    ]
+  },
+  {
+    "path": "backend/app/service/checkpoint_service.py",
+    "lines": 342,
+    "sha256": "1987040195704e38367614ed3988a0509d69506c1ee654cb9dfae9d75109c7c1",
+    "role": "PostgreSQL JSONB 状态保存/加载；清理器有 Queue 序列化缺口",
+    "symbols": [
+      {
+        "name": "CheckpointService",
+        "line": 18
+      },
+      {
+        "name": "get_checkpoint_service",
+        "line": 337
+      },
+      {
+        "name": "__init__",
+        "line": 21
+      },
+      {
+        "name": "_get_db",
+        "line": 24
+      },
+      {
+        "name": "save_checkpoint",
+        "line": 28
+      },
+      {
+        "name": "load_checkpoint",
+        "line": 112
+      },
+      {
+        "name": "load_full_checkpoint",
+        "line": 139
+      },
+      {
+        "name": "get_checkpoint_info",
+        "line": 178
+      },
+      {
+        "name": "list_checkpoints",
+        "line": 205
+      },
+      {
+        "name": "update_status",
+        "line": 243
+      },
+      {
+        "name": "delete_checkpoint",
+        "line": 284
+      },
+      {
+        "name": "_clean_state_for_storage",
+        "line": 310
+      }
+    ]
+  },
+  {
+    "path": "backend/app/service/config.py",
+    "lines": 30,
+    "sha256": "16f168e1150e9bca6996acc2430655068a7d80da6c9c111ddca0c05d654491f9",
+    "role": "旧服务 API、模型、RAG 等配置；不在文档抄录凭据",
+    "symbols": [
+      {
+        "name": "ServiceConfig",
+        "line": 7
+      },
+      {
+        "name": "get_api_config",
+        "line": 11
+      }
+    ]
+  },
+  {
+    "path": "backend/app/service/database_explorer.py",
+    "lines": 225,
+    "sha256": "6c75a769a27c6e31ebe7e72b61614e38c55017eba19cff1fb46fc28b7a612ed2",
+    "role": "数据库表结构、分页浏览和只读查询形式检查",
+    "symbols": [
+      {
+        "name": "DatabaseExplorer",
+        "line": 13
+      },
+      {
+        "name": "__init__",
+        "line": 16
+      },
+      {
+        "name": "get_tables",
+        "line": 19
+      },
+      {
+        "name": "get_table_schema",
+        "line": 52
+      },
+      {
+        "name": "get_table_data",
+        "line": 120
+      },
+      {
+        "name": "execute_query",
+        "line": 176
+      },
+      {
+        "name": "_is_valid_identifier",
+        "line": 219
+      }
+    ]
+  },
+  {
+    "path": "backend/app/service/deep_research_v2/__init__.py",
+    "lines": 71,
+    "sha256": "72656146ab3683ffe086cbafb699bff4d74fe85fd31c267dc2117bca84a33eb1",
+    "role": "Python 包标记/公开符号导出；空文件不承载业务逻辑",
+    "symbols": []
+  },
+  {
+    "path": "backend/app/service/deep_research_v2/agents/__init__.py",
+    "lines": 27,
+    "sha256": "824da5d05e3b5f07b5824e01719a59aa3910a801479d8816ea86045c4fa6b9a2",
+    "role": "Python 包标记/公开符号导出；空文件不承载业务逻辑",
+    "symbols": []
+  },
+  {
+    "path": "backend/app/service/deep_research_v2/agents/architect.py",
+    "lines": 353,
+    "sha256": "1e3170e2c00ee1ff8fb7cacdd22279cadeca89db1e363b604d330ad5fca8fedb",
+    "role": "生成并规范化研究计划、大纲、问题与假设",
+    "symbols": [
+      {
+        "name": "ChiefArchitect",
+        "line": 22
+      },
+      {
+        "name": "__init__",
+        "line": 101
+      },
+      {
+        "name": "_convert_flat_to_outline",
+        "line": 110
+      },
+      {
+        "name": "process",
+        "line": 159
+      },
+      {
+        "name": "_initial_planning",
+        "line": 172
+      },
+      {
+        "name": "_check_revision",
+        "line": 315
+      }
+    ]
+  },
+  {
+    "path": "backend/app/service/deep_research_v2/agents/base.py",
+    "lines": 304,
+    "sha256": "fb5824d92aa77202fa8beefe4308fc727d50987827456681ce0489636b4ff8c5",
+    "role": "模型调用、JSON 解析修复、事件与日志基类",
+    "symbols": [
+      {
+        "name": "BaseAgent",
+        "line": 24
+      },
+      {
+        "name": "AgentRegistry",
+        "line": 286
+      },
+      {
+        "name": "__init__",
+        "line": 31
+      },
+      {
+        "name": "process",
+        "line": 46
+      },
+      {
+        "name": "call_llm",
+        "line": 58
+      },
+      {
+        "name": "parse_json_response",
+        "line": 111
+      },
+      {
+        "name": "_fix_escaped_values",
+        "line": 209
+      },
+      {
+        "name": "add_message",
+        "line": 237
+      },
+      {
+        "name": "add_log",
+        "line": 264
+      },
+      {
+        "name": "register",
+        "line": 292
+      },
+      {
+        "name": "get",
+        "line": 297
+      },
+      {
+        "name": "all",
+        "line": 302
+      },
+      {
+        "name": "fix_escaped_newlines",
+        "line": 115
+      },
+      {
+        "name": "try_parse",
+        "line": 125
+      }
+    ]
+  },
+  {
+    "path": "backend/app/service/deep_research_v2/agents/critic.py",
+    "lines": 356,
+    "sha256": "266745fc3da1e97eb9c138de1af58c958ad8b70459d53f2b3ef15374bc67ba0c",
+    "role": "审查报告、分类问题、决定补查/修改/完成",
+    "symbols": [
+      {
+        "name": "CriticMaster",
+        "line": 22
+      },
+      {
+        "name": "__init__",
+        "line": 142
+      },
+      {
+        "name": "process",
+        "line": 151
+      },
+      {
+        "name": "_analyze_issues_for_routing",
+        "line": 236
+      },
+      {
+        "name": "_review_content",
+        "line": 284
+      },
+      {
+        "name": "final_check",
+        "line": 336
+      }
+    ]
+  },
+  {
+    "path": "backend/app/service/deep_research_v2/agents/data_analyst.py",
+    "lines": 481,
+    "sha256": "22f17433cfd690e10a3df199e9ca025130dff635fd179e5e3bf97aab1e6e14b3",
+    "role": "模型抽取数值、关系图和 ECharts 配置",
+    "symbols": [
+      {
+        "name": "DataAnalyst",
+        "line": 22
+      },
+      {
+        "name": "__init__",
+        "line": 247
+      },
+      {
+        "name": "process",
+        "line": 256
+      },
+      {
+        "name": "_analyze_data",
+        "line": 262
+      },
+      {
+        "name": "_extract_data",
+        "line": 323
+      },
+      {
+        "name": "_build_knowledge_graph",
+        "line": 363
+      },
+      {
+        "name": "_generate_charts",
+        "line": 400
+      },
+      {
+        "name": "analyze_for_section",
+        "line": 447
+      }
+    ]
+  },
+  {
+    "path": "backend/app/service/deep_research_v2/agents/scout.py",
+    "lines": 1392,
+    "sha256": "584b26f8e1d4e5b4a1bc9c2baa47634d364582d08593ae0659ddcc267fec90fb",
+    "role": "网络/本地检索、事实抽取、补查与去重",
+    "symbols": [
+      {
+        "name": "DeepScout",
+        "line": 51
+      },
+      {
+        "name": "__init__",
+        "line": 169
+      },
+      {
+        "name": "process",
+        "line": 196
+      },
+      {
+        "name": "_supplementary_research",
+        "line": 277
+      },
+      {
+        "name": "_fetch_stock_data_if_relevant",
+        "line": 376
+      },
+      {
+        "name": "_analyze_supplementary_results",
+        "line": 464
+      },
+      {
+        "name": "_emit_search_results_event",
+        "line": 517
+      },
+      {
+        "name": "_research_section",
+        "line": 536
+      },
+      {
+        "name": "_execute_deep_search",
+        "line": 799
+      },
+      {
+        "name": "_analyze_deep_search_results",
+        "line": 936
+      },
+      {
+        "name": "_execute_local_search",
+        "line": 1005
+      },
+      {
+        "name": "_execute_search",
+        "line": 1060
+      },
+      {
+        "name": "_analyze_search_results",
+        "line": 1127
+      },
+      {
+        "name": "deep_read_url",
+        "line": 1175
+      },
+      {
+        "name": "_extract_text_from_html",
+        "line": 1219
+      },
+      {
+        "name": "_compute_fact_fingerprint",
+        "line": 1310
+      },
+      {
+        "name": "_is_duplicate_fact",
+        "line": 1321
+      },
+      {
+        "name": "_update_knowledge_graph",
+        "line": 1338
+      },
+      {
+        "name": "_update_hypothesis_status",
+        "line": 1368
+      }
+    ]
+  },
+  {
+    "path": "backend/app/service/deep_research_v2/agents/wizard.py",
+    "lines": 1304,
+    "sha256": "b876c761d9035f4493096d3867b803c1c50f95bbab47df53e8ee01c39eabc2bc",
+    "role": "模型生成 Python、执行分析、绘图与错误修复",
+    "symbols": [
+      {
+        "name": "CodeWizard",
+        "line": 28
+      },
+      {
+        "name": "__init__",
+        "line": 344
+      },
+      {
+        "name": "process",
+        "line": 353
+      },
+      {
+        "name": "_analyze_data",
+        "line": 385
+      },
+      {
+        "name": "_execute_with_self_correction",
+        "line": 524
+      },
+      {
+        "name": "_fix_code",
+        "line": 613
+      },
+      {
+        "name": "_generate_charts",
+        "line": 633
+      },
+      {
+        "name": "_get_section_data",
+        "line": 708
+      },
+      {
+        "name": "_generate_chart_code",
+        "line": 724
+      },
+      {
+        "name": "_clean_code",
+        "line": 749
+      },
+      {
+        "name": "_save_debug_info",
+        "line": 932
+      },
+      {
+        "name": "_save_debug_log",
+        "line": 987
+      },
+      {
+        "name": "_execute_code",
+        "line": 1014
+      },
+      {
+        "name": "_is_code_safe",
+        "line": 1077
+      },
+      {
+        "name": "_execute_in_sandbox",
+        "line": 1088
+      },
+      {
+        "name": "protect_strings",
+        "line": 779
+      },
+      {
+        "name": "safe_import",
+        "line": 1125
+      }
+    ]
+  },
+  {
+    "path": "backend/app/service/deep_research_v2/agents/writer.py",
+    "lines": 491,
+    "sha256": "3d0795d0500c29b1d30dd52d713a88a41539de7d888ce1f2635e1b0d66145378",
+    "role": "逐章写作、全文合成、引用与修改",
+    "symbols": [
+      {
+        "name": "LeadWriter",
+        "line": 22
+      },
+      {
+        "name": "__init__",
+        "line": 214
+      },
+      {
+        "name": "process",
+        "line": 223
+      },
+      {
+        "name": "_write_report",
+        "line": 232
+      },
+      {
+        "name": "_write_section",
+        "line": 277
+      },
+      {
+        "name": "_synthesize_report",
+        "line": 361
+      },
+      {
+        "name": "_revise_report",
+        "line": 439
+      }
+    ]
+  },
+  {
+    "path": "backend/app/service/deep_research_v2/graph.py",
+    "lines": 806,
+    "sha256": "775475f2685e493c9ba504612a805253f456d78d03f6b40a20d0b1df3c211fbf",
+    "role": "V2 编排、队列事件、审查循环、检查点和取消",
+    "symbols": [
+      {
+        "name": "DeepResearchGraph",
+        "line": 70
+      },
+      {
+        "name": "create_research_graph",
+        "line": 781
+      },
+      {
+        "name": "__init__",
+        "line": 83
+      },
+      {
+        "name": "_save_checkpoint",
+        "line": 149
+      },
+      {
+        "name": "_load_checkpoint",
+        "line": 179
+      },
+      {
+        "name": "get_checkpoint_info",
+        "line": 194
+      },
+      {
+        "name": "_build_langgraph",
+        "line": 200
+      },
+      {
+        "name": "_plan_node",
+        "line": 237
+      },
+      {
+        "name": "_research_node",
+        "line": 246
+      },
+      {
+        "name": "_analyze_node",
+        "line": 254
+      },
+      {
+        "name": "_write_node",
+        "line": 262
+      },
+      {
+        "name": "_review_node",
+        "line": 270
+      },
+      {
+        "name": "_revise_node",
+        "line": 278
+      },
+      {
+        "name": "_should_revise",
+        "line": 286
+      },
+      {
+        "name": "run",
+        "line": 293
+      },
+      {
+        "name": "_run_with_langgraph",
+        "line": 358
+      },
+      {
+        "name": "_run_simplified",
+        "line": 380
+      },
+      {
+        "name": "run_sync",
+        "line": 743
+      },
+      {
+        "name": "check_cancelled",
+        "line": 397
+      },
+      {
+        "name": "run_agent_with_streaming",
+        "line": 403
+      },
+      {
+        "name": "update_ui_state",
+        "line": 471
+      },
+      {
+        "name": "save_checkpoint_async",
+        "line": 541
+      },
+      {
+        "name": "is_research_cancelled",
+        "line": 26
+      },
+      {
+        "name": "clear_cancel_flag",
+        "line": 28
+      },
+      {
+        "name": "get_checkpoint_service",
+        "line": 50
+      }
+    ]
+  },
+  {
+    "path": "backend/app/service/deep_research_v2/service.py",
+    "lines": 206,
+    "sha256": "b97bea040aee1dbb8497d861a7d353689ce48dd9cc04480900d47f62501134a8",
+    "role": "V2 服务门面、配置注入与 SSE 编码；kb_name 未继续传入 graph",
+    "symbols": [
+      {
+        "name": "DeepResearchV2Service",
+        "line": 34
+      },
+      {
+        "name": "create_service",
+        "line": 181
+      },
+      {
+        "name": "__init__",
+        "line": 45
+      },
+      {
+        "name": "research",
+        "line": 85
+      },
+      {
+        "name": "_format_sse",
+        "line": 140
+      },
+      {
+        "name": "research_sync",
+        "line": 144
+      }
+    ]
+  },
+  {
+    "path": "backend/app/service/deep_research_v2/state.py",
+    "lines": 237,
+    "sha256": "f73d05ad6ea0d0671a26fe7cab26f3b744adf73bbf0e6a2f46597bd701d6fcc4",
+    "role": "研究共享状态、数据类和初始值",
+    "symbols": [
+      {
+        "name": "ResearchPhase",
+        "line": 17
+      },
+      {
+        "name": "Section",
+        "line": 31
+      },
+      {
+        "name": "Fact",
+        "line": 46
+      },
+      {
+        "name": "DataPoint",
+        "line": 61
+      },
+      {
+        "name": "Chart",
+        "line": 73
+      },
+      {
+        "name": "CriticFeedback",
+        "line": 85
+      },
+      {
+        "name": "AgentLog",
+        "line": 97
+      },
+      {
+        "name": "ResearchState",
+        "line": 108
+      },
+      {
+        "name": "create_initial_state",
+        "line": 161
+      },
+      {
+        "name": "section_to_dict",
+        "line": 208
+      },
+      {
+        "name": "fact_to_dict",
+        "line": 224
+      }
+    ]
+  },
+  {
+    "path": "backend/app/service/docmind_service.py",
+    "lines": 360,
+    "sha256": "1a9665f4b858dcbb4e08834d79bd5cd1a80d69bee96e3c61d6304d49b3405d7f",
+    "role": "云端文档解析轮询、文本切片及向量化入库",
+    "symbols": [
+      {
+        "name": "DocMindService",
+        "line": 18
+      },
+      {
+        "name": "chunk_text",
+        "line": 207
+      },
+      {
+        "name": "process_document_with_docmind",
+        "line": 246
+      },
+      {
+        "name": "__init__",
+        "line": 21
+      },
+      {
+        "name": "_create_client",
+        "line": 27
+      },
+      {
+        "name": "submit_job",
+        "line": 36
+      },
+      {
+        "name": "query_status",
+        "line": 69
+      },
+      {
+        "name": "wait_for_completion",
+        "line": 89
+      },
+      {
+        "name": "get_result",
+        "line": 126
+      },
+      {
+        "name": "collect_all_results",
+        "line": 150
+      }
+    ]
+  },
+  {
+    "path": "backend/app/service/document_service.py",
+    "lines": 172,
+    "sha256": "3ae448bc9048210bc0735a4e29bb663d559075d4586ef4741d90a6b9d00ac82d",
+    "role": "旧 RAGFlow REST 文档与检索适配器",
+    "symbols": [
+      {
+        "name": "DocumentService",
+        "line": 8
+      },
+      {
+        "name": "__init__",
+        "line": 9
+      },
+      {
+        "name": "upload_document",
+        "line": 23
+      },
+      {
+        "name": "parse_documents",
+        "line": 47
+      },
+      {
+        "name": "get_documents",
+        "line": 71
+      },
+      {
+        "name": "delete_documents",
+        "line": 117
+      },
+      {
+        "name": "retrieve_documents",
+        "line": 141
+      }
+    ]
+  },
+  {
+    "path": "backend/app/service/dr_g.py",
+    "lines": 791,
+    "sha256": "d528ead5df37dc46a8bf038cbdd883df2f9ebd02a472ba7f7ae37616fae24d07",
+    "role": "旧版研究服务，分解、检索、反思和生成",
+    "symbols": [
+      {
+        "name": "get_query_hash",
+        "line": 44
+      },
+      {
+        "name": "get_cached_search",
+        "line": 49
+      },
+      {
+        "name": "set_cached_search",
+        "line": 62
+      },
+      {
+        "name": "compute_content_similarity",
+        "line": 72
+      },
+      {
+        "name": "is_content_duplicate",
+        "line": 85
+      },
+      {
+        "name": "serialize_event",
+        "line": 93
+      },
+      {
+        "name": "ResearchService",
+        "line": 110
+      },
+      {
+        "name": "parallel_search_all",
+        "line": 663
+      },
+      {
+        "name": "search_local_knowledge",
+        "line": 708
+      },
+      {
+        "name": "websearch",
+        "line": 736
+      },
+      {
+        "name": "qwen_llm",
+        "line": 770
+      },
+      {
+        "name": "json_serializer",
+        "line": 95
+      },
+      {
+        "name": "__init__",
+        "line": 121
+      },
+      {
+        "name": "_init_react_components",
+        "line": 149
+      },
+      {
+        "name": "research_stream",
+        "line": 183
+      },
+      {
+        "name": "_research_with_react",
+        "line": 215
+      },
+      {
+        "name": "_research_classic",
+        "line": 292
+      },
+      {
+        "name": "_generate_final_report",
+        "line": 528
+      },
+      {
+        "name": "_run_sync",
+        "line": 649
+      },
+      {
+        "name": "_process_stream",
+        "line": 654
+      },
+      {
+        "name": "search_web_with_semaphore",
+        "line": 673
+      },
+      {
+        "name": "search_local_with_semaphore",
+        "line": 683
+      }
+    ]
+  },
+  {
+    "path": "backend/app/service/embedding_service.py",
+    "lines": 136,
+    "sha256": "29bacc87ac4138ac0b11f8ccbafb47a654501a1460aea8aa77648b06a8b533a2",
+    "role": "批量向量生成与 DashScope 重排适配",
+    "symbols": [
+      {
+        "name": "generate_embedding",
+        "line": 24
+      },
+      {
+        "name": "rerank_similarity",
+        "line": 100
+      }
+    ]
+  },
+  {
+    "path": "backend/app/service/memory_service.py",
+    "lines": 484,
+    "sha256": "6040b471d4085eb245a8d4858fb5076d33f66ea4d65ace1b74afa3b4084c439d",
+    "role": "长期记忆摘要、数据库记录和向量检索",
+    "symbols": [
+      {
+        "name": "MemoryService",
+        "line": 34
+      },
+      {
+        "name": "get_memory_service",
+        "line": 479
+      },
+      {
+        "name": "__init__",
+        "line": 37
+      },
+      {
+        "name": "milvus",
+        "line": 45
+      },
+      {
+        "name": "_ensure_memory_collection",
+        "line": 52
+      },
+      {
+        "name": "estimate_tokens",
+        "line": 86
+      },
+      {
+        "name": "should_compress",
+        "line": 91
+      },
+      {
+        "name": "summarize_conversation",
+        "line": 96
+      },
+      {
+        "name": "create_memory",
+        "line": 167
+      },
+      {
+        "name": "_store_memory_vectors",
+        "line": 223
+      },
+      {
+        "name": "retrieve_memories",
+        "line": 313
+      },
+      {
+        "name": "get_user_memories",
+        "line": 379
+      },
+      {
+        "name": "delete_memory",
+        "line": 390
+      },
+      {
+        "name": "build_memory_context",
+        "line": 423
+      }
+    ]
+  },
+  {
+    "path": "backend/app/service/milvus_service.py",
+    "lines": 300,
+    "sha256": "57c33cff809e3ed3edfeca3e71ed98a2d93dd581ff4a50266b7bf2f629ccfb57",
+    "role": "向量集合 schema、索引、插入、检索、删除与统计",
+    "symbols": [
+      {
+        "name": "MilvusService",
+        "line": 17
+      },
+      {
+        "name": "get_milvus_service",
+        "line": 295
+      },
+      {
+        "name": "__init__",
+        "line": 20
+      },
+      {
+        "name": "_connect",
+        "line": 26
+      },
+      {
+        "name": "create_collection",
+        "line": 39
+      },
+      {
+        "name": "insert_documents",
+        "line": 84
+      },
+      {
+        "name": "search",
+        "line": 125
+      },
+      {
+        "name": "delete_by_doc_id",
+        "line": 185
+      },
+      {
+        "name": "delete_collection",
+        "line": 209
+      },
+      {
+        "name": "get_collection_stats",
+        "line": 228
+      },
+      {
+        "name": "get_chunks_by_filename",
+        "line": 248
+      }
+    ]
+  },
+  {
+    "path": "backend/app/service/news_collection_service.py",
+    "lines": 716,
+    "sha256": "709c209e5981a3285a8a4088b7240773bb477695725a3c6f8baf14958f7e5722",
+    "role": "按行业采集新闻和招标、去重并持久化",
+    "symbols": [
+      {
+        "name": "NewsCollectionService",
+        "line": 26
+      },
+      {
+        "name": "get_news_collection_service",
+        "line": 714
+      },
+      {
+        "name": "__init__",
+        "line": 29
+      },
+      {
+        "name": "_bocha_search",
+        "line": 37
+      },
+      {
+        "name": "collect_news",
+        "line": 102
+      },
+      {
+        "name": "collect_bidding",
+        "line": 225
+      },
+      {
+        "name": "collect_all",
+        "line": 396
+      },
+      {
+        "name": "get_news_list",
+        "line": 439
+      },
+      {
+        "name": "get_bidding_list",
+        "line": 462
+      },
+      {
+        "name": "get_news_stats",
+        "line": 507
+      },
+      {
+        "name": "get_bidding_stats",
+        "line": 541
+      },
+      {
+        "name": "has_data",
+        "line": 594
+      },
+      {
+        "name": "_extract_date_from_snippet",
+        "line": 600
+      },
+      {
+        "name": "_parse_datetime",
+        "line": 624
+      },
+      {
+        "name": "_categorize_news",
+        "line": 648
+      },
+      {
+        "name": "_extract_source_from_link",
+        "line": 661
+      },
+      {
+        "name": "_extract_department",
+        "line": 697
+      }
+    ]
+  },
+  {
+    "path": "backend/app/service/policy_search_service.py",
+    "lines": 290,
+    "sha256": "474118c077feccab43f25456ad4906263a9e0cfbeb9e1208889e8f9b8d9998a1",
+    "role": "独立政策向量检索 schema；hybrid 名称不代表真实融合",
+    "symbols": [
+      {
+        "name": "PolicySearchService",
+        "line": 18
+      },
+      {
+        "name": "__init__",
+        "line": 21
+      },
+      {
+        "name": "_connect",
+        "line": 29
+      },
+      {
+        "name": "_ensure_collection",
+        "line": 41
+      },
+      {
+        "name": "check_connection",
+        "line": 80
+      },
+      {
+        "name": "get_index_info",
+        "line": 102
+      },
+      {
+        "name": "list_indices",
+        "line": 123
+      },
+      {
+        "name": "get_document",
+        "line": 137
+      },
+      {
+        "name": "hybrid_search",
+        "line": 165
+      },
+      {
+        "name": "keyword_search",
+        "line": 169
+      },
+      {
+        "name": "vector_search",
+        "line": 173
+      },
+      {
+        "name": "search",
+        "line": 238
+      },
+      {
+        "name": "insert_document",
+        "line": 252
+      }
+    ]
+  },
+  {
+    "path": "backend/app/service/react_controller.py",
+    "lines": 951,
+    "sha256": "486f5916e8cb2de969665e9400f2b6de4c98a2fdb77193da2351d779fe48c2c1",
+    "role": "旧版工具计划与批量执行/反思；并非 V2 执行器",
+    "symbols": [
+      {
+        "name": "ToolType",
+        "line": 32
+      },
+      {
+        "name": "Tool",
+        "line": 45
+      },
+      {
+        "name": "Action",
+        "line": 61
+      },
+      {
+        "name": "Thought",
+        "line": 75
+      },
+      {
+        "name": "Observation",
+        "line": 84
+      },
+      {
+        "name": "SubQuery",
+        "line": 94
+      },
+      {
+        "name": "ResearchPlan",
+        "line": 103
+      },
+      {
+        "name": "ReActStep",
+        "line": 112
+      },
+      {
+        "name": "ReActContext",
+        "line": 120
+      },
+      {
+        "name": "ReActController",
+        "line": 191
+      },
+      {
+        "name": "create_default_tools",
+        "line": 881
+      },
+      {
+        "name": "to_dict",
+        "line": 52
+      },
+      {
+        "name": "from_dict",
+        "line": 67
+      },
+      {
+        "name": "__init__",
+        "line": 123
+      },
+      {
+        "name": "add_step",
+        "line": 135
+      },
+      {
+        "name": "add_observation",
+        "line": 138
+      },
+      {
+        "name": "get_history_summary",
+        "line": 155
+      },
+      {
+        "name": "get_collected_data_summary",
+        "line": 173
+      },
+      {
+        "name": "__init__",
+        "line": 344
+      },
+      {
+        "name": "_format_tools_description",
+        "line": 369
+      },
+      {
+        "name": "_build_prompt",
+        "line": 380
+      },
+      {
+        "name": "_think",
+        "line": 389
+      },
+      {
+        "name": "_validate_and_fix_params",
+        "line": 454
+      },
+      {
+        "name": "_extract_search_query_from_thought",
+        "line": 487
+      },
+      {
+        "name": "_execute_action",
+        "line": 511
+      },
+      {
+        "name": "_generate_plan",
+        "line": 561
+      },
+      {
+        "name": "_execute_queries_parallel",
+        "line": 628
+      },
+      {
+        "name": "_reflect",
+        "line": 666
+      },
+      {
+        "name": "run",
+        "line": 731
+      },
+      {
+        "name": "register_tool",
+        "line": 871
+      },
+      {
+        "name": "update_tool_handler",
+        "line": 875
+      },
+      {
+        "name": "execute_single_query",
+        "line": 643
+      }
+    ]
+  },
+  {
+    "path": "backend/app/service/retrieval_service.py",
+    "lines": 92,
+    "sha256": "4040cfd440c33a46883ec8b33b77bb11831d5cf8f129da87da53410eb73b2a51",
+    "role": "embedding → Milvus → 检索结果文本",
+    "symbols": [
+      {
+        "name": "retrieve_content",
+        "line": 17
+      },
+      {
+        "name": "retrieve_from_knowledge_base",
+        "line": 74
+      }
+    ]
+  },
+  {
+    "path": "backend/app/service/scheduler_service.py",
+    "lines": 135,
+    "sha256": "db3d85f533449ce6980b9027589609abe5e6583be357c5a6ce244fe93604d9cd",
+    "role": "进程内 APScheduler 定时采集与启动数据检查",
+    "symbols": [
+      {
+        "name": "SchedulerService",
+        "line": 22
+      },
+      {
+        "name": "get_scheduler_service",
+        "line": 105
+      },
+      {
+        "name": "init_scheduler_and_check_data",
+        "line": 113
+      },
+      {
+        "name": "__new__",
+        "line": 28
+      },
+      {
+        "name": "__init__",
+        "line": 33
+      },
+      {
+        "name": "start",
+        "line": 37
+      },
+      {
+        "name": "stop",
+        "line": 53
+      },
+      {
+        "name": "_daily_collection_task",
+        "line": 59
+      },
+      {
+        "name": "run_collection_now",
+        "line": 74
+      },
+      {
+        "name": "get_jobs_info",
+        "line": 87
+      }
+    ]
+  },
+  {
+    "path": "backend/app/service/session_service.py",
+    "lines": 174,
+    "sha256": "6c6ecb18f18f6c7f1ae717e811485e0b753ab8ae89a27504aa0e7d526ece079e",
+    "role": "Redis 会话和短期消息/token 窗口",
+    "symbols": [
+      {
+        "name": "SessionService",
+        "line": 12
+      },
+      {
+        "name": "__init__",
+        "line": 15
+      },
+      {
+        "name": "create_session",
+        "line": 30
+      },
+      {
+        "name": "get_session",
+        "line": 51
+      },
+      {
+        "name": "add_message",
+        "line": 65
+      },
+      {
+        "name": "get_history",
+        "line": 118
+      },
+      {
+        "name": "get_messages_for_prompt",
+        "line": 139
+      }
+    ]
+  },
+  {
+    "path": "backend/app/service/smart_analyzer.py",
+    "lines": 581,
+    "sha256": "2b11b567af0e12d5e9b32a259c925729ece129e9b642a8f853e50c2e9f7e94fe",
+    "role": "确定性数据画像与统计分析；趋势分支已复现变量遮蔽问题",
+    "symbols": [
+      {
+        "name": "DataType",
+        "line": 26
+      },
+      {
+        "name": "ChartType",
+        "line": 35
+      },
+      {
+        "name": "ColumnProfile",
+        "line": 46
+      },
+      {
+        "name": "AnalysisResult",
+        "line": 57
+      },
+      {
+        "name": "SmartDataAnalyzer",
+        "line": 68
+      },
+      {
+        "name": "create_smart_analyzer",
+        "line": 579
+      },
+      {
+        "name": "__init__",
+        "line": 98
+      },
+      {
+        "name": "analyze",
+        "line": 106
+      },
+      {
+        "name": "_normalize_data",
+        "line": 174
+      },
+      {
+        "name": "_extract_from_texts",
+        "line": 203
+      },
+      {
+        "name": "_profile_data",
+        "line": 236
+      },
+      {
+        "name": "_detect_column_type",
+        "line": 291
+      },
+      {
+        "name": "_is_numeric",
+        "line": 319
+      },
+      {
+        "name": "_detect_analysis_type",
+        "line": 331
+      },
+      {
+        "name": "_analyze_trend",
+        "line": 346
+      },
+      {
+        "name": "_analyze_distribution",
+        "line": 415
+      },
+      {
+        "name": "_analyze_comparison",
+        "line": 466
+      },
+      {
+        "name": "_analyze_general",
+        "line": 549
+      }
+    ]
+  },
+  {
+    "path": "backend/app/service/stock_service.py",
+    "lines": 270,
+    "sha256": "8042b610b74db0f0d559f2828d3cd2b7d49d585900a4e7d3216752433110a62a",
+    "role": "外部行情请求、股票代码转换与字段整理",
+    "symbols": [
+      {
+        "name": "StockMarket",
+        "line": 12
+      },
+      {
+        "name": "StockInfo",
+        "line": 19
+      },
+      {
+        "name": "StockService",
+        "line": 77
+      },
+      {
+        "name": "get_stock_service",
+        "line": 265
+      },
+      {
+        "name": "from_dict",
+        "line": 34
+      },
+      {
+        "name": "to_dict",
+        "line": 49
+      },
+      {
+        "name": "format_display",
+        "line": 64
+      },
+      {
+        "name": "__init__",
+        "line": 85
+      },
+      {
+        "name": "get_stock_by_code",
+        "line": 90
+      },
+      {
+        "name": "search_stock",
+        "line": 146
+      },
+      {
+        "name": "get_market_stocks",
+        "line": 183
+      },
+      {
+        "name": "_normalize_stock_code",
+        "line": 233
+      }
+    ]
+  },
+  {
+    "path": "backend/app/service/text2sql_service.py",
+    "lines": 526,
+    "sha256": "4eafc47a1bcc0b0faa241fe665d6def4ce9774c16e711e2583d0699bb9c93363",
+    "role": "模型生成 SQL、校验、执行及无连接时的演示结果",
+    "symbols": [
+      {
+        "name": "QueryIntent",
+        "line": 25
+      },
+      {
+        "name": "SQLResult",
+        "line": 34
+      },
+      {
+        "name": "Text2SQLService",
+        "line": 45
+      },
+      {
+        "name": "create_text2sql_service",
+        "line": 516
+      },
+      {
+        "name": "__init__",
+        "line": 168
+      },
+      {
+        "name": "_init_db_connection",
+        "line": 195
+      },
+      {
+        "name": "validate_sql",
+        "line": 210
+      },
+      {
+        "name": "_extract_json_from_response",
+        "line": 244
+      },
+      {
+        "name": "generate_sql",
+        "line": 288
+      },
+      {
+        "name": "execute_sql",
+        "line": 365
+      },
+      {
+        "name": "_get_mock_data",
+        "line": 395
+      },
+      {
+        "name": "query",
+        "line": 453
+      }
+    ]
+  },
+  {
+    "path": "backend/app/service/tool_executor.py",
+    "lines": 661,
+    "sha256": "f159eee5fedd5d59f4fccb7881c7b95a4cc42c388859b251f22d81625a206722",
+    "role": "旧版网络/知识库/SQL/分析/图表/行情/招标工具适配",
+    "symbols": [
+      {
+        "name": "get_query_hash",
+        "line": 35
+      },
+      {
+        "name": "get_cached_search",
+        "line": 40
+      },
+      {
+        "name": "set_cached_search",
+        "line": 53
+      },
+      {
+        "name": "ToolExecutor",
+        "line": 64
+      },
+      {
+        "name": "create_tool_executor",
+        "line": 626
+      },
+      {
+        "name": "bind_tools_to_controller",
+        "line": 652
+      },
+      {
+        "name": "__init__",
+        "line": 75
+      },
+      {
+        "name": "get_handler",
+        "line": 109
+      },
+      {
+        "name": "execute",
+        "line": 113
+      },
+      {
+        "name": "execute_web_search",
+        "line": 132
+      },
+      {
+        "name": "_websearch_sync",
+        "line": 169
+      },
+      {
+        "name": "execute_knowledge_search",
+        "line": 215
+      },
+      {
+        "name": "execute_text2sql",
+        "line": 262
+      },
+      {
+        "name": "execute_data_analyzer",
+        "line": 305
+      },
+      {
+        "name": "_simple_data_analysis",
+        "line": 338
+      },
+      {
+        "name": "execute_chart_generator",
+        "line": 415
+      },
+      {
+        "name": "_simple_chart_config",
+        "line": 439
+      },
+      {
+        "name": "execute_stock_query",
+        "line": 486
+      },
+      {
+        "name": "execute_bidding_search",
+        "line": 541
+      },
+      {
+        "name": "execute_finish",
+        "line": 604
+      }
+    ]
+  },
+  {
+    "path": "backend/app/service/web_search_service.py",
+    "lines": 129,
+    "sha256": "84b1de02872e0439cd70b3f356ccdea0be50db02fe027613d07e54328478cf50",
+    "role": "Serper 搜索和结果标准化",
+    "symbols": [
+      {
+        "name": "WebSearchService",
+        "line": 12
+      },
+      {
+        "name": "__init__",
+        "line": 15
+      },
+      {
+        "name": "search",
+        "line": 29
+      },
+      {
+        "name": "extract_search_results",
+        "line": 74
+      }
+    ]
+  },
+  {
+    "path": "backend/docker-compose-base.yml",
+    "lines": 89,
+    "sha256": "783be3d9f8bc43e19aed4ff647c0db4be467efd52d4c0c4ca224814a7dc513c6",
+    "role": "中间件容器、端口、数据卷及健康检查",
+    "symbols": []
+  },
+  {
+    "path": "backend/requirements.txt",
+    "lines": 62,
+    "sha256": "79659133def429a8e7efb37211af013f7156da440f63bdf3236e1c7a3792040c",
+    "role": "Python 依赖清单；两份清单需要合并验证",
+    "symbols": []
+  },
+  {
+    "path": "docker-compose.yml",
+    "lines": 146,
+    "sha256": "d4912c1c93e80e2630ee1223efddb77329df7fc396d9e7e68dd87e4460e99998",
+    "role": "中间件容器、端口、数据卷及健康检查",
+    "symbols": []
+  },
+  {
+    "path": "docker/init-db/01-init.sql",
+    "lines": 274,
+    "sha256": "147a652528965754fa794fc3e32e6f1f80e0546a61566793f2845ee75ec10005",
+    "role": "数据库初始化、索引、样例记录和更新时间触发器",
+    "symbols": []
+  },
+  {
+    "path": "EDU_Agent/doc/test/final_test.ipynb",
+    "lines": 1506,
+    "sha256": "893adbd6641e41d47e1a058d87902df9cd9ecc2197f176b9a38459703a35fd62",
+    "role": "独立 EDU 实验 notebook；索引统计代码单元，不以历史输出作为当前测试证据",
+    "symbols": [],
+    "code_cells": 7,
+    "code_lines": 278
+  },
+  {
+    "path": "EDU_Agent/doc/test/test_compared.ipynb",
+    "lines": 724,
+    "sha256": "94fd9a1b60b73e0785111ced4bb3484e36b7d7c8be023e20e2de4a9aa6173120",
+    "role": "独立 EDU 实验 notebook；索引统计代码单元，不以历史输出作为当前测试证据",
+    "symbols": [],
+    "code_cells": 11,
+    "code_lines": 197
+  },
+  {
+    "path": "EDU_Agent/pyproject.toml",
+    "lines": 19,
+    "sha256": "7c1bae43f00de4a5e21cc4deb1d64fbc93a65d14357947f092a9109dd5715742",
+    "role": "EDU 包元数据、依赖和工具配置",
+    "symbols": []
+  },
+  {
+    "path": "EDU_Agent/src/edu_agent/__init__.py",
+    "lines": 3,
+    "sha256": "0421e451cbb0c223a92bba3fae92232bbff40c388ce43891a3e4d37d90ceec13",
+    "role": "Python 包标记/公开符号导出；空文件不承载业务逻辑",
+    "symbols": []
+  },
+  {
+    "path": "EDU_Agent/src/edu_agent/data_pipeline/__init__.py",
+    "lines": 5,
+    "sha256": "91897456235a164120a0a1066c0a01d58b908c30884feb1ccb5b54ef69249091",
+    "role": "Python 包标记/公开符号导出；空文件不承载业务逻辑",
+    "symbols": []
+  },
+  {
+    "path": "EDU_Agent/src/edu_agent/data_pipeline/mineru_extractor.py",
+    "lines": 729,
+    "sha256": "8acf23eda2052b0e3982fa7113d2053e9b5b6c53d5ff52a8f42e66101f180249",
+    "role": "独立教材 PDF 解析/清洗/分页 JSONL/质量门禁",
+    "symbols": [
+      {
+        "name": "PipelineError",
+        "line": 41
+      },
+      {
+        "name": "EnvironmentCheckError",
+        "line": 45
+      },
+      {
+        "name": "MinerUExecutionError",
+        "line": 49
+      },
+      {
+        "name": "UnsafeArchiveError",
+        "line": 53
+      },
+      {
+        "name": "QualityGateError",
+        "line": 57
+      },
+      {
+        "name": "MinerUPipelineConfig",
+        "line": 62
+      },
+      {
+        "name": "utc_now",
+        "line": 94
+      },
+      {
+        "name": "sha256_file",
+        "line": 99
+      },
+      {
+        "name": "atomic_write_text",
+        "line": 108
+      },
+      {
+        "name": "write_json",
+        "line": 116
+      },
+      {
+        "name": "resolve_mineru_kit",
+        "line": 120
+      },
+      {
+        "name": "run_command",
+        "line": 145
+      },
+      {
+        "name": "verify_environment",
+        "line": 172
+      },
+      {
+        "name": "_parse_signature",
+        "line": 203
+      },
+      {
+        "name": "run_mineru",
+        "line": 216
+      },
+      {
+        "name": "safe_extract_zip",
+        "line": 306
+      },
+      {
+        "name": "find_structured_content",
+        "line": 330
+      },
+      {
+        "name": "recurse_text",
+        "line": 340
+      },
+      {
+        "name": "extract_page_text",
+        "line": 366
+      },
+      {
+        "name": "count_pinyin_fragments",
+        "line": 385
+      },
+      {
+        "name": "remove_pinyin",
+        "line": 394
+      },
+      {
+        "name": "_clean_document_id",
+        "line": 416
+      },
+      {
+        "name": "_clear_page_files",
+        "line": 423
+      },
+      {
+        "name": "build_outputs",
+        "line": 429
+      },
+      {
+        "name": "process_pdf",
+        "line": 601
+      },
+      {
+        "name": "build_argument_parser",
+        "line": 649
+      },
+      {
+        "name": "main",
+        "line": 688
+      },
+      {
+        "name": "__post_init__",
+        "line": 80
+      },
+      {
+        "name": "replace_latin",
+        "line": 398
+      }
+    ]
+  },
+  {
+    "path": "EDU_Agent/tests/test_mineru_extractor.py",
+    "lines": 129,
+    "sha256": "aeae8ea1736ed92ed0fe09ad52478497cdf10e9e93c245d20b5ff9bb4f819293",
+    "role": "解析结果清洗、输出与归档路径的单元测试",
+    "symbols": [
+      {
+        "name": "PinyinCleaningTests",
+        "line": 21
+      },
+      {
+        "name": "PageExtractionTests",
+        "line": 34
+      },
+      {
+        "name": "ArchiveSafetyTests",
+        "line": 51
+      },
+      {
+        "name": "OutputBuildingTests",
+        "line": 64
+      },
+      {
+        "name": "test_removes_standalone_and_inline_pinyin",
+        "line": 22
+      },
+      {
+        "name": "test_preserves_english_whitelist",
+        "line": 28
+      },
+      {
+        "name": "test_excludes_header_footer_and_page_number",
+        "line": 35
+      },
+      {
+        "name": "test_rejects_path_traversal",
+        "line": 52
+      },
+      {
+        "name": "test_builds_clean_pages_jsonl_and_quality_report",
+        "line": 65
+      }
+    ]
+  },
+  {
+    "path": "EDU_Agent/use_minerU.ipynb",
+    "lines": 527,
+    "sha256": "9f8d15bd22eda88c3ba76487081b5817335466c299000b1f081e77ba810e88e3",
+    "role": "独立 EDU 实验 notebook；索引统计代码单元，不以历史输出作为当前测试证据",
+    "symbols": [],
+    "code_cells": 7,
+    "code_lines": 361
+  },
+  {
+    "path": "frontend/eslint.config.js",
+    "lines": 33,
+    "sha256": "3583099bdd6545bc8e5ad00c0ef72c021c4e39944010ba8b200e4973e7af53c0",
+    "role": "前端静态检查规则",
+    "symbols": []
+  },
+  {
+    "path": "frontend/index.html",
+    "lines": 13,
+    "sha256": "600e62aa88c0de2f7f0496e5385d67caf7483290c021cdfa7516cc65b582088b",
+    "role": "入口/常量/导出定义",
+    "symbols": []
+  },
+  {
+    "path": "frontend/mock/session.ts",
+    "lines": 72,
+    "sha256": "8cd8396b5603c5289f0d634e06baa65cdac35b8c8964a61a2da01a6f516d1660",
+    "role": "工程配置/类型或静态页面数据：session.ts",
+    "symbols": [
+      {
+        "name": "sleep",
+        "line": 40
+      },
+      {
+        "name": "sleep",
+        "line": 67
+      }
+    ]
+  },
+  {
+    "path": "frontend/package.json",
+    "lines": 53,
+    "sha256": "2b43eb3b1a32bb2e2bd7f51c47d3bd48ce98532edb41b527379db7bc558a20e6",
+    "role": "前端依赖和构建/lint 脚本",
+    "symbols": []
+  },
+  {
+    "path": "frontend/src/antd.scss",
+    "lines": 28,
+    "sha256": "5fcf1b9fdf58344f2b0cff1ba8cbbd1eea99726ffbd21f5bab57c44c4f5508da",
+    "role": "配套样式：布局、配色、交互状态及响应式规则；不承担 Agent 推理",
+    "symbols": []
+  },
+  {
+    "path": "frontend/src/api/auth.ts",
+    "lines": 66,
+    "sha256": "1fff1aa8ecc598c785b65c71e230b40529e3b4566e5b7aed1aa72151b8810c31",
+    "role": "登录注册身份 HTTP 包装或 TypeScript 数据契约",
+    "symbols": [
+      {
+        "name": "LoginParams",
+        "line": 8
+      },
+      {
+        "name": "RegisterParams",
+        "line": 13
+      },
+      {
+        "name": "UserInfo",
+        "line": 19
+      },
+      {
+        "name": "AuthResponse",
+        "line": 27
+      },
+      {
+        "name": "login",
+        "line": 36
+      },
+      {
+        "name": "register",
+        "line": 43
+      },
+      {
+        "name": "getCurrentUser",
+        "line": 50
+      },
+      {
+        "name": "logout",
+        "line": 57
+      },
+      {
+        "name": "changePassword",
+        "line": 64
+      }
+    ]
+  },
+  {
+    "path": "frontend/src/api/database.ts",
+    "lines": 103,
+    "sha256": "c79ad73a876095330234300f7fedb0830f87051de841558b68b305eda1daea5a",
+    "role": "数据库浏览/问数 HTTP 包装或 TypeScript 数据契约",
+    "symbols": [
+      {
+        "name": "TableInfo",
+        "line": 8
+      },
+      {
+        "name": "ColumnInfo",
+        "line": 15
+      },
+      {
+        "name": "IndexInfo",
+        "line": 23
+      },
+      {
+        "name": "TableSchema",
+        "line": 28
+      },
+      {
+        "name": "TableDataResponse",
+        "line": 35
+      },
+      {
+        "name": "QueryResponse",
+        "line": 44
+      },
+      {
+        "name": "Text2SQLResponse",
+        "line": 50
+      },
+      {
+        "name": "getTables",
+        "line": 65
+      },
+      {
+        "name": "getTableSchema",
+        "line": 72
+      },
+      {
+        "name": "getTableData",
+        "line": 79
+      },
+      {
+        "name": "executeQuery",
+        "line": 94
+      },
+      {
+        "name": "text2sql",
+        "line": 101
+      }
+    ]
+  },
+  {
+    "path": "frontend/src/api/index.ts",
+    "lines": 10,
+    "sha256": "36373b6deb4c94be7bab94472bcf72e6c884476a26c607d61f71a70b6226cca9",
+    "role": "index HTTP 包装或 TypeScript 数据契约",
+    "symbols": []
+  },
+  {
+    "path": "frontend/src/api/knowledge.ts",
+    "lines": 141,
+    "sha256": "b0bb20365991c8c3608116ac7923d003019871090cb499b0297188f73b6fb141",
+    "role": "知识库与文档 HTTP 包装或 TypeScript 数据契约",
+    "symbols": [
+      {
+        "name": "KnowledgeBase",
+        "line": 8
+      },
+      {
+        "name": "KBDocument",
+        "line": 17
+      },
+      {
+        "name": "KnowledgeBaseWithDocuments",
+        "line": 30
+      },
+      {
+        "name": "CreateKnowledgeBaseParams",
+        "line": 34
+      },
+      {
+        "name": "UpdateKnowledgeBaseParams",
+        "line": 39
+      },
+      {
+        "name": "getKnowledgeBases",
+        "line": 47
+      },
+      {
+        "name": "createKnowledgeBase",
+        "line": 54
+      },
+      {
+        "name": "getKnowledgeBase",
+        "line": 61
+      },
+      {
+        "name": "updateKnowledgeBase",
+        "line": 68
+      },
+      {
+        "name": "deleteKnowledgeBase",
+        "line": 75
+      },
+      {
+        "name": "uploadDocument",
+        "line": 82
+      },
+      {
+        "name": "getDocuments",
+        "line": 105
+      },
+      {
+        "name": "deleteDocument",
+        "line": 112
+      },
+      {
+        "name": "ChunkInfo",
+        "line": 119
+      },
+      {
+        "name": "DocumentChunksResponse",
+        "line": 127
+      },
+      {
+        "name": "getDocumentChunks",
+        "line": 137
+      }
+    ]
+  },
+  {
+    "path": "frontend/src/api/memory.ts",
+    "lines": 70,
+    "sha256": "41f602703d01fd0e4d9febdc66f14f6dff2d91439a374da9ff8670c3199da33c",
+    "role": "长期记忆 HTTP 包装或 TypeScript 数据契约",
+    "symbols": [
+      {
+        "name": "Memory",
+        "line": 8
+      },
+      {
+        "name": "MemoryListResponse",
+        "line": 17
+      },
+      {
+        "name": "MemorySearchResult",
+        "line": 22
+      },
+      {
+        "name": "getMemories",
+        "line": 33
+      },
+      {
+        "name": "getMemory",
+        "line": 40
+      },
+      {
+        "name": "searchMemories",
+        "line": 47
+      },
+      {
+        "name": "createMemory",
+        "line": 54
+      },
+      {
+        "name": "deleteMemory",
+        "line": 61
+      },
+      {
+        "name": "getMemoryContext",
+        "line": 68
+      }
+    ]
+  },
+  {
+    "path": "frontend/src/api/news.ts",
+    "lines": 184,
+    "sha256": "cc59fcef36ded6b3188f1e2655046e2b577d7637417c4b79834e83303610edf1",
+    "role": "新闻与采集 HTTP 包装或 TypeScript 数据契约",
+    "symbols": [
+      {
+        "name": "NewsItem",
+        "line": 9
+      },
+      {
+        "name": "BiddingItem",
+        "line": 24
+      },
+      {
+        "name": "NewsStats",
+        "line": 39
+      },
+      {
+        "name": "BiddingStats",
+        "line": 45
+      },
+      {
+        "name": "NewsListResponse",
+        "line": 51
+      },
+      {
+        "name": "BiddingListResponse",
+        "line": 58
+      },
+      {
+        "name": "CollectionResponse",
+        "line": 65
+      },
+      {
+        "name": "getNewsList",
+        "line": 74
+      },
+      {
+        "name": "getBiddingList",
+        "line": 86
+      },
+      {
+        "name": "getStats",
+        "line": 99
+      },
+      {
+        "name": "triggerCollection",
+        "line": 111
+      },
+      {
+        "name": "getIndustries",
+        "line": 129
+      },
+      {
+        "name": "getIndustry",
+        "line": 144
+      },
+      {
+        "name": "checkDataStatus",
+        "line": 161
+      },
+      {
+        "name": "getSchedulerStatus",
+        "line": 173
+      }
+    ]
+  },
+  {
+    "path": "frontend/src/api/request/axios-extend.d.ts",
+    "lines": 48,
+    "sha256": "ffc6576eb821ab44b50070a05355172d6170aed44cd0dfa7bd515154e1075b6b",
+    "role": "Axios 请求基础设施：请求配置类型扩展",
+    "symbols": [
+      {
+        "name": "AxiosRequestConfig",
+        "line": 9
+      },
+      {
+        "name": "AxiosResponse",
+        "line": 37
+      }
+    ]
+  },
+  {
+    "path": "frontend/src/api/request/error.ts",
+    "lines": 15,
+    "sha256": "b5ef99d2346be2ba44b7826209dbdbe514645244505f40dafe01f7614888c1ad",
+    "role": "Axios 请求基础设施：异常类",
+    "symbols": [
+      {
+        "name": "ResponseError",
+        "line": 8
+      }
+    ]
+  },
+  {
+    "path": "frontend/src/api/request/index.ts",
+    "lines": 14,
+    "sha256": "6336f49a1f0ca921a4dd3465ccb93ee8a8acbf0ba11bc5d1eabfec6038cf8698",
+    "role": "Axios 请求基础设施：默认请求配置",
+    "symbols": [
+      {
+        "name": "request",
+        "line": 8
+      }
+    ]
+  },
+  {
+    "path": "frontend/src/api/request/plugins/auth.ts",
+    "lines": 39,
+    "sha256": "9064b5bc48f71dd4a4a47acba8dba1244e7269904e46822d3c0a10cee9c08a4e",
+    "role": "Axios 请求基础设施：token 请求头",
+    "symbols": [
+      {
+        "name": "getToken",
+        "line": 13
+      },
+      {
+        "name": "authPlugin",
+        "line": 26
+      }
+    ]
+  },
+  {
+    "path": "frontend/src/api/request/plugins/error-toast.ts",
+    "lines": 56,
+    "sha256": "18fcc3e531394004264ad6fa91d1be2ba72006e021043311b28f693a771aebc6",
+    "role": "Axios 请求基础设施：错误提示",
+    "symbols": [
+      {
+        "name": "errorToastPlugin",
+        "line": 26
+      }
+    ]
+  },
+  {
+    "path": "frontend/src/api/request/plugins/loading.ts",
+    "lines": 56,
+    "sha256": "a032e0ef474cecc9d88248f2e591cd9f9a2cc57ab203c9ae103860d8e4cca0f2",
+    "role": "Axios 请求基础设施：全局加载计数",
+    "symbols": [
+      {
+        "name": "show",
+        "line": 10
+      },
+      {
+        "name": "hide",
+        "line": 19
+      },
+      {
+        "name": "loadingPlugin",
+        "line": 28
+      }
+    ]
+  },
+  {
+    "path": "frontend/src/api/request/plugins/plugin.ts",
+    "lines": 24,
+    "sha256": "25e6e0be4a84dc9b38623f29d55c58caf2a64960d677bcc026ca048eb5887682",
+    "role": "Axios 请求基础设施：插件安装顺序",
+    "symbols": [
+      {
+        "name": "IRequestPlugin",
+        "line": 8
+      },
+      {
+        "name": "installPlugins",
+        "line": 14
+      }
+    ]
+  },
+  {
+    "path": "frontend/src/api/request/plugins/repeat.ts",
+    "lines": 58,
+    "sha256": "846a84e0dd3b3dd658e83e43aeac1714ae289c28e9484553fd842a3f9a5777c2",
+    "role": "Axios 请求基础设施：重复请求取消",
+    "symbols": [
+      {
+        "name": "createAbortController",
+        "line": 11
+      },
+      {
+        "name": "set",
+        "line": 19
+      },
+      {
+        "name": "remove",
+        "line": 27
+      },
+      {
+        "name": "getRepeatKey",
+        "line": 32
+      },
+      {
+        "name": "repeatPlugin",
+        "line": 36
+      }
+    ]
+  },
+  {
+    "path": "frontend/src/api/request/plugins/service.ts",
+    "lines": 58,
+    "sha256": "e4e91fe61b0f8f23d9379e3d8c13f64278ec005325c8ca093cb1b6e2ffb7cfea",
+    "role": "Axios 请求基础设施：status/message 响应约定",
+    "symbols": [
+      {
+        "name": "CODE_KEY",
+        "line": 10
+      },
+      {
+        "name": "MESSAGE_KEY",
+        "line": 11
+      },
+      {
+        "name": "servicePlugin",
+        "line": 16
+      },
+      {
+        "name": "isObject",
+        "line": 55
+      }
+    ]
+  },
+  {
+    "path": "frontend/src/api/request/request.ts",
+    "lines": 26,
+    "sha256": "593c22075528cd6d55559a88ce00fc052cba8bf756a3998c87565857b694f5f8",
+    "role": "Axios 请求基础设施：实例组装",
+    "symbols": [
+      {
+        "name": "createRequest",
+        "line": 14
+      }
+    ]
+  },
+  {
+    "path": "frontend/src/api/session.ts",
+    "lines": 292,
+    "sha256": "4a5a98c786f5de80b7db667b789d9b41fc4f75a15ba17847b202ac3bac19c662",
+    "role": "会话和消息 HTTP 包装或 TypeScript 数据契约",
+    "symbols": [
+      {
+        "name": "Session",
+        "line": 11
+      },
+      {
+        "name": "Message",
+        "line": 20
+      },
+      {
+        "name": "SessionWithMessages",
+        "line": 31
+      },
+      {
+        "name": "CreateSessionParams",
+        "line": 35
+      },
+      {
+        "name": "UpdateSessionParams",
+        "line": 40
+      },
+      {
+        "name": "CreateMessageParams",
+        "line": 44
+      },
+      {
+        "name": "getSessions",
+        "line": 55
+      },
+      {
+        "name": "createSession",
+        "line": 62
+      },
+      {
+        "name": "getSession",
+        "line": 69
+      },
+      {
+        "name": "updateSession",
+        "line": 76
+      },
+      {
+        "name": "deleteSession",
+        "line": 83
+      },
+      {
+        "name": "getMessages",
+        "line": 90
+      },
+      {
+        "name": "addMessage",
+        "line": 97
+      },
+      {
+        "name": "create",
+        "line": 103
+      },
+      {
+        "name": "chat",
+        "line": 111
+      },
+      {
+        "name": "deepsearch",
+        "line": 129
+      },
+      {
+        "name": "Attachment",
+        "line": 150
+      },
+      {
+        "name": "AttachmentListResponse",
+        "line": 162
+      },
+      {
+        "name": "uploadAttachment",
+        "line": 170
+      },
+      {
+        "name": "getAttachment",
+        "line": 184
+      },
+      {
+        "name": "getSessionAttachments",
+        "line": 191
+      },
+      {
+        "name": "deleteAttachment",
+        "line": 198
+      },
+      {
+        "name": "chatWithAttachments",
+        "line": 205
+      },
+      {
+        "name": "cancelResearch",
+        "line": 229
+      },
+      {
+        "name": "ResearchStep",
+        "line": 235
+      },
+      {
+        "name": "ResearchUIState",
+        "line": 241
+      },
+      {
+        "name": "ResearchCheckpoint",
+        "line": 249
+      },
+      {
+        "name": "getResearchCheckpoint",
+        "line": 268
+      },
+      {
+        "name": "getFullResearchCheckpoint",
+        "line": 277
+      },
+      {
+        "name": "listResearchCheckpoints",
+        "line": 287
+      }
+    ]
+  },
+  {
+    "path": "frontend/src/api/session.type.d.ts",
+    "lines": 122,
+    "sha256": "6720a54a9f80f7d440f90c8c17c58804cf864ed91a59dd3805c9bd2d8d8bf6c4",
+    "role": "session.type.d HTTP 包装或 TypeScript 数据契约",
+    "symbols": []
+  },
+  {
+    "path": "frontend/src/api/type.d.ts",
+    "lines": 11,
+    "sha256": "627127433cecac9af6af06806bd21b2cd0a9c8b69c9cbdb28cf8e853a5b88e81",
+    "role": "type.d HTTP 包装或 TypeScript 数据契约",
+    "symbols": []
+  },
+  {
+    "path": "frontend/src/App.tsx",
+    "lines": 66,
+    "sha256": "21ca58026f215e99adc12e57ec9564896f36d5450362afd6d77428bd84e5720d",
+    "role": "组件应用入口、Ant Design API 与全局加载",
+    "symbols": [
+      {
+        "name": "App",
+        "line": 11
+      },
+      {
+        "name": "MountApi",
+        "line": 31
+      }
+    ]
+  },
+  {
+    "path": "frontend/src/components/auth-guard/index.tsx",
+    "lines": 30,
+    "sha256": "b2f869b2f65ef687fde83394e7b5eee9dfb4dd85c065969799b1bd2b1bba1a75",
+    "role": "客户端登录状态守卫，不代替服务器权限",
+    "symbols": [
+      {
+        "name": "AuthGuard",
+        "line": 20
+      }
+    ]
+  },
+  {
+    "path": "frontend/src/components/chart/chart.module.scss",
+    "lines": 192,
+    "sha256": "a1e9cbd51841ac443a78f0bda4eb4064e11092cd4d7adb526206fea953e1b4c0",
+    "role": "配套样式：布局、配色、交互状态及响应式规则；不承担 Agent 推理",
+    "symbols": []
+  },
+  {
+    "path": "frontend/src/components/chart/index.tsx",
+    "lines": 285,
+    "sha256": "e8daaedf53ca21de1bca83367cf25b61c589e77d056777cc95d748b8b9381af6",
+    "role": "动态图表加载、默认配置、resize/dispose",
+    "symbols": [
+      {
+        "name": "loadECharts",
+        "line": 25
+      },
+      {
+        "name": "EChartsRenderer",
+        "line": 40
+      },
+      {
+        "name": "initChart",
+        "line": 53
+      },
+      {
+        "name": "buildDefaultOption",
+        "line": 110
+      },
+      {
+        "name": "TableRenderer",
+        "line": 204
+      },
+      {
+        "name": "Chart",
+        "line": 239
+      },
+      {
+        "name": "DataInsights",
+        "line": 260
+      }
+    ]
+  },
+  {
+    "path": "frontend/src/components/chart/types.ts",
+    "lines": 95,
+    "sha256": "7c1383eb144512a12736d57ff7f09f64a99b6567eff421f309d541e80b8a5d0a",
+    "role": "types 聊天/布局子组件或其类型定义",
+    "symbols": [
+      {
+        "name": "ChartType",
+        "line": 11
+      },
+      {
+        "name": "SeriesData",
+        "line": 14
+      },
+      {
+        "name": "ChartData",
+        "line": 20
+      },
+      {
+        "name": "EChartsOption",
+        "line": 26
+      },
+      {
+        "name": "ChartConfig",
+        "line": 80
+      },
+      {
+        "name": "DataInsight",
+        "line": 91
+      }
+    ]
+  },
+  {
+    "path": "frontend/src/components/chunks-drawer/index.module.scss",
+    "lines": 74,
+    "sha256": "ad115e2c72cbb483e3c20afb7b490b23f28c2b1b0bbeb51ed467765535b71875",
+    "role": "配套样式：布局、配色、交互状态及响应式规则；不承担 Agent 推理",
+    "symbols": []
+  },
+  {
+    "path": "frontend/src/components/chunks-drawer/index.tsx",
+    "lines": 104,
+    "sha256": "e023350eb678146ebeb83322eb76172c1817d7c37fb8f5e92ada270871bebe09",
+    "role": "按知识库/文档查询并展示切片",
+    "symbols": [
+      {
+        "name": "ChunksDrawer",
+        "line": 23
+      }
+    ]
+  },
+  {
+    "path": "frontend/src/components/collection-modal/index.module.scss",
+    "lines": 88,
+    "sha256": "30a6bf822e93fedbf1b3e914f2c07d64ded074336192f2cadc1573e9cd01452b",
+    "role": "配套样式：布局、配色、交互状态及响应式规则；不承担 Agent 推理",
+    "symbols": []
+  },
+  {
+    "path": "frontend/src/components/collection-modal/index.tsx",
+    "lines": 141,
+    "sha256": "2ad9fd975880e392dbe42e34477c360c14dbf9ad76b515bdac501142fe7f03c2",
+    "role": "采集结果和错误反馈",
+    "symbols": [
+      {
+        "name": "CollectionResult",
+        "line": 10
+      },
+      {
+        "name": "CollectionModal",
+        "line": 26
+      }
+    ]
+  },
+  {
+    "path": "frontend/src/components/markdown/index.scss",
+    "lines": 49,
+    "sha256": "26d422f0ceb4180d070910df82194506b50de8e4d34a44b1cc6deaf31dcff786",
+    "role": "配套样式：布局、配色、交互状态及响应式规则；不承担 Agent 推理",
+    "symbols": []
+  },
+  {
+    "path": "frontend/src/components/markdown/index.tsx",
+    "lines": 50,
+    "sha256": "748df094aac2520cbfb202c51eeba0db0a98169fb00426a31e5cd391770d2941",
+    "role": "marked 转 HTML 与 dangerouslySetInnerHTML；未见清洗",
+    "symbols": [
+      {
+        "name": "Markdown",
+        "line": 11
+      }
+    ]
+  },
+  {
+    "path": "frontend/src/components/page-layout/index.scss",
+    "lines": 84,
+    "sha256": "e5343abaea4e03a6b578bcdcd7ff6484a312966fc9394371dac05dd5d11523b8",
+    "role": "配套样式：布局、配色、交互状态及响应式规则；不承担 Agent 推理",
+    "symbols": []
+  },
+  {
+    "path": "frontend/src/components/page-layout/index.tsx",
+    "lines": 29,
+    "sha256": "1acc9e99f0287c443930a7a37b490219c465cc8eb865613c28b5beda885b0df1",
+    "role": "page-layout 聊天/布局子组件或其类型定义",
+    "symbols": [
+      {
+        "name": "ComPageLayout",
+        "line": 10
+      }
+    ]
+  },
+  {
+    "path": "frontend/src/components/rich-content/index.tsx",
+    "lines": 297,
+    "sha256": "b32a6d39e1cf3edce98f5edeaa0de89e98a3d0de3dc1ec8f8baea87b585c97a0",
+    "role": "文本/工具/图表等内容块映射",
+    "symbols": [
+      {
+        "name": "ContentBlockType",
+        "line": 24
+      },
+      {
+        "name": "ContentBlock",
+        "line": 35
+      },
+      {
+        "name": "ThoughtBlock",
+        "line": 51
+      },
+      {
+        "name": "ActionBlock",
+        "line": 65
+      },
+      {
+        "name": "ObservationBlock",
+        "line": 86
+      },
+      {
+        "name": "CodeBlock",
+        "line": 121
+      },
+      {
+        "name": "renderBlock",
+        "line": 134
+      },
+      {
+        "name": "RichContent",
+        "line": 216
+      },
+      {
+        "name": "buildContentBlocks",
+        "line": 231
+      }
+    ]
+  },
+  {
+    "path": "frontend/src/components/rich-content/rich-content.module.scss",
+    "lines": 193,
+    "sha256": "9bdb6d9f098d12a4be3f438829b94711788d03dcf74416481ccc3cc6ea689f4b",
+    "role": "配套样式：布局、配色、交互状态及响应式规则；不承担 Agent 推理",
+    "symbols": []
+  },
+  {
+    "path": "frontend/src/components/sender/index.scss",
+    "lines": 150,
+    "sha256": "977e0b550348c018033c3d78ed83961e3814c8fb2b24e91a992a2f006166d39d",
+    "role": "配套样式：布局、配色、交互状态及响应式规则；不承担 Agent 推理",
+    "symbols": []
+  },
+  {
+    "path": "frontend/src/components/sender/index.tsx",
+    "lines": 240,
+    "sha256": "c8597e06ca89650865cd6dea548d7589ad49bf653ff61cc0322e3a8817a7a561",
+    "role": "问题输入、附件状态、搜索模式和停止按钮",
+    "symbols": [
+      {
+        "name": "AttachmentInfo",
+        "line": 17
+      },
+      {
+        "name": "ComSender",
+        "line": 24
+      },
+      {
+        "name": "send",
+        "line": 51
+      },
+      {
+        "name": "handlePressEnter",
+        "line": 64
+      },
+      {
+        "name": "handleFileClick",
+        "line": 75
+      },
+      {
+        "name": "handleFileChange",
+        "line": 79
+      },
+      {
+        "name": "getStatusColor",
+        "line": 92
+      },
+      {
+        "name": "getStatusText",
+        "line": 107
+      }
+    ]
+  },
+  {
+    "path": "frontend/src/components/session-drawer/index.scss",
+    "lines": 33,
+    "sha256": "466472ec84a2bf20e4f7e01f92f8e543981081833827ae38cece2945e8a9d0ca",
+    "role": "配套样式：布局、配色、交互状态及响应式规则；不承担 Agent 推理",
+    "symbols": []
+  },
+  {
+    "path": "frontend/src/components/session-drawer/index.tsx",
+    "lines": 202,
+    "sha256": "de3a9278b32a69cc8942fa395340fd4113187cc3111362407cad42c0db556037",
+    "role": "历史会话选择、重命名与删除",
+    "symbols": [
+      {
+        "name": "SessionDrawer",
+        "line": 29
+      }
+    ]
+  },
+  {
+    "path": "frontend/src/components/spin/spinner.scss",
+    "lines": 54,
+    "sha256": "eb048c7a5b7859ca1dccd8da6ba566a1cd010be838eea3ee347564a6c69e0d27",
+    "role": "配套样式：布局、配色、交互状态及响应式规则；不承担 Agent 推理",
+    "symbols": []
+  },
+  {
+    "path": "frontend/src/components/spin/spinner.tsx",
+    "lines": 16,
+    "sha256": "7af154e8c40e2a145482564cec12dc148d003a466aeff12758cb11f5641a7141",
+    "role": "spinner 聊天/布局子组件或其类型定义",
+    "symbols": [
+      {
+        "name": "ComSpinner",
+        "line": 8
+      }
+    ]
+  },
+  {
+    "path": "frontend/src/components/stock-card/index.module.scss",
+    "lines": 180,
+    "sha256": "e2bb8d967a5678e6b72eebbcef764ee9b1c448b67007012deb3f2e3bf90fa3a5",
+    "role": "配套样式：布局、配色、交互状态及响应式规则；不承担 Agent 推理",
+    "symbols": []
+  },
+  {
+    "path": "frontend/src/components/stock-card/index.tsx",
+    "lines": 95,
+    "sha256": "ad2a30552f3657338c216a53c2547c49cf8b3f4bf84ab220b2b0ac905c1df36d",
+    "role": "行情卡片字段展示",
+    "symbols": [
+      {
+        "name": "StockQuoteData",
+        "line": 9
+      },
+      {
+        "name": "StockCard",
+        "line": 27
+      }
+    ]
+  },
+  {
+    "path": "frontend/src/components/upload-modal/index.module.scss",
+    "lines": 90,
+    "sha256": "6574f815add0c27c977b1fd899dac11476636e9f95b503c0a698d2892da85c3e",
+    "role": "配套样式：布局、配色、交互状态及响应式规则；不承担 Agent 推理",
+    "symbols": []
+  },
+  {
+    "path": "frontend/src/components/upload-modal/index.tsx",
+    "lines": 140,
+    "sha256": "060cb9c6853248a3a7089e21855604775168a722e0b8e0b513f25fe2d9f4a794",
+    "role": "上传反馈弹窗；上传成功不等于解析完成",
+    "symbols": [
+      {
+        "name": "UploadResult",
+        "line": 10
+      },
+      {
+        "name": "UploadModal",
+        "line": 26
+      }
+    ]
+  },
+  {
+    "path": "frontend/src/configs/data/host.ts",
+    "lines": 55,
+    "sha256": "45fe1c8247e78fccbf1583bf0bf55081ee8b7209be13512d22fa2c24c00399c3",
+    "role": "工程配置/类型或静态页面数据：host.ts",
+    "symbols": []
+  },
+  {
+    "path": "frontend/src/configs/data/news.ts",
+    "lines": 156,
+    "sha256": "aada999f6af3dca09dbf94f053488b312cf2c341f01fccdb3efb32fa1d4f989c",
+    "role": "工程配置/类型或静态页面数据：news.ts",
+    "symbols": []
+  },
+  {
+    "path": "frontend/src/configs/enum.ts",
+    "lines": 14,
+    "sha256": "32e894450fe008d6f917a3dcd6fa25f7bcb39ed22ed219e37c9cadda4cf63a3b",
+    "role": "聊天角色与消息类型枚举",
+    "symbols": []
+  },
+  {
+    "path": "frontend/src/configs/index.ts",
+    "lines": 6,
+    "sha256": "0fe1d3935b6ca169cc1b2895cefc1cafe91f9eb919cd1ac354735f6b35b41add",
+    "role": "入口/常量/导出定义",
+    "symbols": []
+  },
+  {
+    "path": "frontend/src/index.css",
+    "lines": 27,
+    "sha256": "f566c760696f3ac78216f28143d3f269c0011303a1940875ae74a004719c317e",
+    "role": "配套样式：布局、配色、交互状态及响应式规则；不承担 Agent 推理",
+    "symbols": []
+  },
+  {
+    "path": "frontend/src/layout/base/footer.scss",
+    "lines": 104,
+    "sha256": "d0a2424d89351d63da5b30c9f03fef2e71700ab1a1835132fc194b94bb695f1d",
+    "role": "配套样式：布局、配色、交互状态及响应式规则；不承担 Agent 推理",
+    "symbols": []
+  },
+  {
+    "path": "frontend/src/layout/base/footer.tsx",
+    "lines": 75,
+    "sha256": "8878e982b6aead6f7fb3f892806d608664c29ab1dad4dd42b1f249db69d46928",
+    "role": "页面骨架、导航、行业选择/用户操作或页脚",
+    "symbols": [
+      {
+        "name": "Footer",
+        "line": 14
+      }
+    ]
+  },
+  {
+    "path": "frontend/src/layout/base/index.scss",
+    "lines": 33,
+    "sha256": "c11e11d5f4ea28fa24f60c4a8e9fcf053b27258f31309d2e586288e19b3e2403",
+    "role": "配套样式：布局、配色、交互状态及响应式规则；不承担 Agent 推理",
+    "symbols": []
+  },
+  {
+    "path": "frontend/src/layout/base/index.tsx",
+    "lines": 24,
+    "sha256": "4752c40fba0bcbfc66650d6c1d8bdbaae66ffb8839c8d023aac83fef9c2a6ede",
+    "role": "页面骨架、导航、行业选择/用户操作或页脚",
+    "symbols": [
+      {
+        "name": "BaseLayout",
+        "line": 10
+      }
+    ]
+  },
+  {
+    "path": "frontend/src/layout/base/nav-item.scss",
+    "lines": 49,
+    "sha256": "834939ad7852d9173d7d50c194481f4fe812ffbc1b7963f186ecd86be50e60ba",
+    "role": "配套样式：布局、配色、交互状态及响应式规则；不承担 Agent 推理",
+    "symbols": []
+  },
+  {
+    "path": "frontend/src/layout/base/nav-item.tsx",
+    "lines": 41,
+    "sha256": "855e317cd7d0b945590d19153dc5a22c9c8d7ac26b4b67526e33475a4ac03d5a",
+    "role": "页面骨架、导航、行业选择/用户操作或页脚",
+    "symbols": [
+      {
+        "name": "NavItem",
+        "line": 10
+      }
+    ]
+  },
+  {
+    "path": "frontend/src/layout/base/nav.scss",
+    "lines": 93,
+    "sha256": "8bdae68b18a0a57e82c5ccd86f69163ee1d4c66a4c7b83fd3d3cf3a2833fc9c6",
+    "role": "配套样式：布局、配色、交互状态及响应式规则；不承担 Agent 推理",
+    "symbols": []
+  },
+  {
+    "path": "frontend/src/layout/base/nav.tsx",
+    "lines": 166,
+    "sha256": "f4bd13af6a38cd64aee9a266fdfaf80d2a6a16fb3143c31eb4c256216ad9c26f",
+    "role": "页面骨架、导航、行业选择/用户操作或页脚",
+    "symbols": [
+      {
+        "name": "Nav",
+        "line": 24
+      }
+    ]
+  },
+  {
+    "path": "frontend/src/main.tsx",
+    "lines": 13,
+    "sha256": "e1ed0c6c86181516a83bbbe53c7ff06ae68e6c644f093df2e79009bbff4e2b21",
+    "role": "React 根节点挂载",
+    "symbols": []
+  },
+  {
+    "path": "frontend/src/pages/404.tsx",
+    "lines": 10,
+    "sha256": "c9b220b431ecf01acc928be0fcdab7f0b570032777b4590b431607561f1ad2de",
+    "role": "pages 页面：加载数据、用户操作和渲染",
+    "symbols": [
+      {
+        "name": "NotFound",
+        "line": 8
+      }
+    ]
+  },
+  {
+    "path": "frontend/src/pages/auth/login.module.scss",
+    "lines": 401,
+    "sha256": "42dacfa9380a0725c28b56a7f63bfbd2cfffecc117aa30f73d87ad1256fdcd25",
+    "role": "配套样式：布局、配色、交互状态及响应式规则；不承担 Agent 推理",
+    "symbols": []
+  },
+  {
+    "path": "frontend/src/pages/auth/login.tsx",
+    "lines": 245,
+    "sha256": "0d9db80b332e54bc320c9e965d7f83d2af10018b13cfe3292beea9962d04c865",
+    "role": "登录注册身份 页面：加载数据、用户操作和渲染",
+    "symbols": [
+      {
+        "name": "LoginPage",
+        "line": 14
+      }
+    ]
+  },
+  {
+    "path": "frontend/src/pages/bidding/index.module.scss",
+    "lines": 111,
+    "sha256": "f9b1a0269d5536e7df56903969ab013e8be672288efe42e1b58ca8c0cdc7961d",
+    "role": "配套样式：布局、配色、交互状态及响应式规则；不承担 Agent 推理",
+    "symbols": []
+  },
+  {
+    "path": "frontend/src/pages/bidding/index.tsx",
+    "lines": 319,
+    "sha256": "802bbe2cca8c51edc90eb5702dfa0aae368a825164c9fa6745a731f02fd7c417",
+    "role": "招标列表 页面：加载数据、用户操作和渲染",
+    "symbols": [
+      {
+        "name": "BiddingPage",
+        "line": 43
+      }
+    ]
+  },
+  {
+    "path": "frontend/src/pages/chat/component/chat-message.module.scss",
+    "lines": 67,
+    "sha256": "696e9670f5494294c595cea3593e1631cbb2db265d0100642b022679a7746c12",
+    "role": "配套样式：布局、配色、交互状态及响应式规则；不承担 Agent 推理",
+    "symbols": []
+  },
+  {
+    "path": "frontend/src/pages/chat/component/chat-message.tsx",
+    "lines": 73,
+    "sha256": "e38bcdbeb9fad6109cc1192903bbe422d8741c6ebb296c10dbf08aecbc85437b",
+    "role": "chat-message 聊天/布局子组件或其类型定义",
+    "symbols": [
+      {
+        "name": "UserMessage",
+        "line": 12
+      },
+      {
+        "name": "AssistantMessage",
+        "line": 22
+      },
+      {
+        "name": "ChatMessage",
+        "line": 45
+      }
+    ]
+  },
+  {
+    "path": "frontend/src/pages/chat/component/drawer.module.scss",
+    "lines": 41,
+    "sha256": "7870b251a3a768cf666cc8928a612f62435d7d7965739922f146ec2db6cada74",
+    "role": "配套样式：布局、配色、交互状态及响应式规则；不承担 Agent 推理",
+    "symbols": []
+  },
+  {
+    "path": "frontend/src/pages/chat/component/drawer.tsx",
+    "lines": 39,
+    "sha256": "16ab0233c11ba11b49cb97c0889cba6c70d4a928f9bbf1d2eb33f063ca1616a8",
+    "role": "drawer 聊天/布局子组件或其类型定义",
+    "symbols": [
+      {
+        "name": "Drawer",
+        "line": 10
+      }
+    ]
+  },
+  {
+    "path": "frontend/src/pages/chat/component/news.module.scss",
+    "lines": 86,
+    "sha256": "73873ce56d3a4328538c51b14901cd2eba83d349d58351e39760f8fc3c762741",
+    "role": "配套样式：布局、配色、交互状态及响应式规则；不承担 Agent 推理",
+    "symbols": []
+  },
+  {
+    "path": "frontend/src/pages/chat/component/news.tsx",
+    "lines": 56,
+    "sha256": "cfd0e916271f04ac7b7dd9c16e6718e8c163d0598ecb55d231d95183a52ae081",
+    "role": "news 聊天/布局子组件或其类型定义",
+    "symbols": [
+      {
+        "name": "News",
+        "line": 12
+      }
+    ]
+  },
+  {
+    "path": "frontend/src/pages/chat/component/research-detail/index.module.scss",
+    "lines": 361,
+    "sha256": "b156efc7196a50925fc036c0d41e4e4a66819a088d8e74a5669084d8ba1f30ea",
+    "role": "配套样式：布局、配色、交互状态及响应式规则；不承担 Agent 推理",
+    "symbols": []
+  },
+  {
+    "path": "frontend/src/pages/chat/component/research-detail/index.tsx",
+    "lines": 208,
+    "sha256": "9b8e88731c829c13e2afc872174e0f887dec67d95dd8a8241a7f3bb763d9f479",
+    "role": "研究详情标签与布局",
+    "symbols": [
+      {
+        "name": "SearchResult",
+        "line": 15
+      },
+      {
+        "name": "GraphNode",
+        "line": 24
+      },
+      {
+        "name": "GraphEdge",
+        "line": 32
+      },
+      {
+        "name": "KnowledgeGraphData",
+        "line": 38
+      },
+      {
+        "name": "ChartConfig",
+        "line": 47
+      },
+      {
+        "name": "ResearchDetailData",
+        "line": 56
+      },
+      {
+        "name": "ResearchStep",
+        "line": 68
+      },
+      {
+        "name": "ResearchDetail",
+        "line": 97
+      }
+    ]
+  },
+  {
+    "path": "frontend/src/pages/chat/component/research-detail/knowledge-graph.module.scss",
+    "lines": 48,
+    "sha256": "761f3d6aa92e47f98bbdb682105e0de86e3748455a113ee5dab8a123396a3a7a",
+    "role": "配套样式：布局、配色、交互状态及响应式规则；不承担 Agent 推理",
+    "symbols": []
+  },
+  {
+    "path": "frontend/src/pages/chat/component/research-detail/knowledge-graph.tsx",
+    "lines": 166,
+    "sha256": "e6b54178166f636f325896a6c25412ef5438765a895b6cb698dad5b48bc70481",
+    "role": "ECharts 实体关系可视化，非图数据库",
+    "symbols": [
+      {
+        "name": "KnowledgeGraph",
+        "line": 46
+      }
+    ]
+  },
+  {
+    "path": "frontend/src/pages/chat/component/research-detail/process-report.module.scss",
+    "lines": 367,
+    "sha256": "6ee0ebd6dca40e0884d5c36d3c07ee251c67cc739ad1661e70ff303e39a0215b",
+    "role": "配套样式：布局、配色、交互状态及响应式规则；不承担 Agent 推理",
+    "symbols": []
+  },
+  {
+    "path": "frontend/src/pages/chat/component/research-detail/process-report.tsx",
+    "lines": 469,
+    "sha256": "4c44eccbc4d144bacb2fd51bdeb6e13c6ff04f0854bf358c801cab54d34ba0ad",
+    "role": "研究报告展示",
+    "symbols": [
+      {
+        "name": "SectionDraft",
+        "line": 11
+      },
+      {
+        "name": "ChartData",
+        "line": 18
+      },
+      {
+        "name": "KnowledgeGraphData",
+        "line": 27
+      },
+      {
+        "name": "ChartRenderer",
+        "line": 40
+      },
+      {
+        "name": "textSimilarity",
+        "line": 71
+      },
+      {
+        "name": "findMatchingChart",
+        "line": 84
+      },
+      {
+        "name": "findBestSectionForChart",
+        "line": 108
+      },
+      {
+        "name": "parseContentWithCharts",
+        "line": 137
+      },
+      {
+        "name": "InlineKnowledgeGraph",
+        "line": 334
+      },
+      {
+        "name": "ProcessReport",
+        "line": 378
+      }
+    ]
+  },
+  {
+    "path": "frontend/src/pages/chat/component/research-detail/search-results.module.scss",
+    "lines": 147,
+    "sha256": "7c65bd2766b95725a299ca0bc57c71cf4417ba0b612c0878dfa6838aef49ccb7",
+    "role": "配套样式：布局、配色、交互状态及响应式规则；不承担 Agent 推理",
+    "symbols": []
+  },
+  {
+    "path": "frontend/src/pages/chat/component/research-detail/search-results.tsx",
+    "lines": 60,
+    "sha256": "02603b6510c1c1fb41a71d91c4e5212d5f7f3c4b3040cdb3e42a1290b8e708e9",
+    "role": "来源搜索列表和外链",
+    "symbols": [
+      {
+        "name": "SearchResults",
+        "line": 22
+      }
+    ]
+  },
+  {
+    "path": "frontend/src/pages/chat/component/research-detail/visualization.module.scss",
+    "lines": 108,
+    "sha256": "c08cf2932412a1f962e24f09e188c31057c36ae897be89ca3f127f2094fe428a",
+    "role": "配套样式：布局、配色、交互状态及响应式规则；不承担 Agent 推理",
+    "symbols": []
+  },
+  {
+    "path": "frontend/src/pages/chat/component/research-detail/visualization.tsx",
+    "lines": 78,
+    "sha256": "8820edfefac0f25104091b0bec9dd2a64db1a0c32e37e59d6ee21a93ffeacb08",
+    "role": "ECharts 配置或 base64 PNG 展示",
+    "symbols": [
+      {
+        "name": "Visualization",
+        "line": 23
+      }
+    ]
+  },
+  {
+    "path": "frontend/src/pages/chat/component/research-process/index.module.scss",
+    "lines": 199,
+    "sha256": "9a8b1c970f9b0374b4742325c47b74cff0228386baf4b4bc7af79372a0018a19",
+    "role": "配套样式：布局、配色、交互状态及响应式规则；不承担 Agent 推理",
+    "symbols": []
+  },
+  {
+    "path": "frontend/src/pages/chat/component/research-process/index.tsx",
+    "lines": 131,
+    "sha256": "b486de39589780e2ee44f2907f4bbe94f17f68ca3b6087625bcef072fd49516c",
+    "role": "阶段进度与状态展示",
+    "symbols": [
+      {
+        "name": "ResearchStep",
+        "line": 10
+      },
+      {
+        "name": "ResearchProcess",
+        "line": 41
+      }
+    ]
+  },
+  {
+    "path": "frontend/src/pages/chat/component/result.module.scss",
+    "lines": 564,
+    "sha256": "30e93eb3901bf06e7fc2e4ee8c3305d1d84fe3b356485f227039ce58feaca40d",
+    "role": "配套样式：布局、配色、交互状态及响应式规则；不承担 Agent 推理",
+    "symbols": []
+  },
+  {
+    "path": "frontend/src/pages/chat/component/result.tsx",
+    "lines": 482,
+    "sha256": "d5f65752cd71e6c0c3e5c17e1c5761d7b95315007235df63a782cfc85420f06c",
+    "role": "result 聊天/布局子组件或其类型定义",
+    "symbols": [
+      {
+        "name": "findHost",
+        "line": 19
+      },
+      {
+        "name": "Result",
+        "line": 402
+      }
+    ]
+  },
+  {
+    "path": "frontend/src/pages/chat/component/section.module.scss",
+    "lines": 59,
+    "sha256": "1e41f96463e2eb027751080991f5d9368008c192a81d99bcf2892b464d3d3ac9",
+    "role": "配套样式：布局、配色、交互状态及响应式规则；不承担 Agent 推理",
+    "symbols": []
+  },
+  {
+    "path": "frontend/src/pages/chat/component/section.tsx",
+    "lines": 47,
+    "sha256": "e5b33da03ad671277d2966f04433cdce02a629825f957c2affeb4a0ace1ee1c2",
+    "role": "section 聊天/布局子组件或其类型定义",
+    "symbols": [
+      {
+        "name": "Section",
+        "line": 10
+      }
+    ]
+  },
+  {
+    "path": "frontend/src/pages/chat/component/select-file.module.scss",
+    "lines": 200,
+    "sha256": "3f7306d0547515ad1972613398abd74487fd33cdc6f578cabb88795bc0a6fd85",
+    "role": "配套样式：布局、配色、交互状态及响应式规则；不承担 Agent 推理",
+    "symbols": []
+  },
+  {
+    "path": "frontend/src/pages/chat/component/select-file.tsx",
+    "lines": 98,
+    "sha256": "056722ba84541500dc62a3f2c4ef9821be1c93b0eac32949d7e6e4a63fea8879",
+    "role": "select-file 聊天/布局子组件或其类型定义",
+    "symbols": [
+      {
+        "name": "ChooseFile",
+        "line": 14
+      },
+      {
+        "name": "SelectFileSearching",
+        "line": 69
+      },
+      {
+        "name": "SelectFileComplete",
+        "line": 79
+      }
+    ]
+  },
+  {
+    "path": "frontend/src/pages/chat/component/source.module.scss",
+    "lines": 50,
+    "sha256": "e2b189a79629778d4710e1feb342785d4882eb59926655d25593c0e7a5d67b9f",
+    "role": "配套样式：布局、配色、交互状态及响应式规则；不承担 Agent 推理",
+    "symbols": []
+  },
+  {
+    "path": "frontend/src/pages/chat/component/source.tsx",
+    "lines": 33,
+    "sha256": "d233b0e43af7a9cebc91c90943835842f0033a6e98172611ca661b9b7d2be4b8",
+    "role": "source 聊天/布局子组件或其类型定义",
+    "symbols": [
+      {
+        "name": "Source",
+        "line": 8
+      }
+    ]
+  },
+  {
+    "path": "frontend/src/pages/chat/component/step-detail-panel/index.module.scss",
+    "lines": 274,
+    "sha256": "1ac90d55f258d488bf956877ccb01a2c0928650e81d5f3bba71b34f14a518ae3",
+    "role": "配套样式：布局、配色、交互状态及响应式规则；不承担 Agent 推理",
+    "symbols": []
+  },
+  {
+    "path": "frontend/src/pages/chat/component/step-detail-panel/index.tsx",
+    "lines": 175,
+    "sha256": "8685c7ebb2bcc768179702080ef421bc91b4a3baf9820000d4e028dcb6e8488d",
+    "role": "研究步骤详情面板",
+    "symbols": [
+      {
+        "name": "StepDetailData",
+        "line": 37
+      },
+      {
+        "name": "StepDetailPanel",
+        "line": 54
+      }
+    ]
+  },
+  {
+    "path": "frontend/src/pages/chat/index.module.scss",
+    "lines": 48,
+    "sha256": "506ef15e79b15ec6237761ecf68ce17656a8ee4282eb2739d06e66019b11dfa4",
+    "role": "配套样式：布局、配色、交互状态及响应式规则；不承担 Agent 推理",
+    "symbols": []
+  },
+  {
+    "path": "frontend/src/pages/chat/index.tsx",
+    "lines": 1625,
+    "sha256": "237714422cdb215ccb8b24f9f01b9e739d1d2f8b83169225035d93b49874e00f",
+    "role": "主聊天与 SSE 事件消费；研究状态、附件、停止、历史/检查点 UI 恢复",
+    "symbols": [
+      {
+        "name": "scrollToBottom",
+        "line": 27
+      },
+      {
+        "name": "Index",
+        "line": 44
+      },
+      {
+        "name": "read",
+        "line": 270
+      },
+      {
+        "name": "parseData",
+        "line": 298
+      },
+      {
+        "name": "populateMessages",
+        "line": 1179
+      },
+      {
+        "name": "loadSessionMessages",
+        "line": 1213
+      },
+      {
+        "name": "loadCheckpoint",
+        "line": 1237
+      }
+    ]
+  },
+  {
+    "path": "frontend/src/pages/chat/new.module.scss",
+    "lines": 149,
+    "sha256": "1f5e19b6a8a6cab094e625d5070db52dbcc276a5de5bc72595ae1cbc532e3cf9",
+    "role": "配套样式：布局、配色、交互状态及响应式规则；不承担 Agent 推理",
+    "symbols": []
+  },
+  {
+    "path": "frontend/src/pages/chat/newchat.tsx",
+    "lines": 368,
+    "sha256": "4a873c4ffba940c09df1b131b617cff79edbeaf08b795a159d26b3300684e92c",
+    "role": "创建会话、推荐问题、热点列表和附件传递",
+    "symbols": [
+      {
+        "name": "NewChat",
+        "line": 24
+      },
+      {
+        "name": "fetchHotItems",
+        "line": 69
+      },
+      {
+        "name": "send",
+        "line": 250
+      }
+    ]
+  },
+  {
+    "path": "frontend/src/pages/chat/shared.ts",
+    "lines": 24,
+    "sha256": "052bd5416fb7f4df4391f28586e245f801c931e223d825428425604fabfad303",
+    "role": "chat 页面：加载数据、用户操作和渲染",
+    "symbols": [
+      {
+        "name": "ChatEnterData",
+        "line": 8
+      },
+      {
+        "name": "transportToChatEnter",
+        "line": 12
+      },
+      {
+        "name": "createChatId",
+        "line": 18
+      },
+      {
+        "name": "createChatIdText",
+        "line": 22
+      }
+    ]
+  },
+  {
+    "path": "frontend/src/pages/database/index.module.scss",
+    "lines": 496,
+    "sha256": "df14a32eec26626f401f51d811c9ad41983608ba2aceac0988148111cecc0657",
+    "role": "配套样式：布局、配色、交互状态及响应式规则；不承担 Agent 推理",
+    "symbols": []
+  },
+  {
+    "path": "frontend/src/pages/database/index.tsx",
+    "lines": 463,
+    "sha256": "6933b493a25a87f10f605451f3dc32636c41f4189c80d0f16fb81e7a3bcf8a3f",
+    "role": "数据库浏览/问数 页面：加载数据、用户操作和渲染",
+    "symbols": [
+      {
+        "name": "DatabasePage",
+        "line": 73
+      }
+    ]
+  },
+  {
+    "path": "frontend/src/pages/index/index.module.scss",
+    "lines": 146,
+    "sha256": "348c4f81887f14962ef18a4dc472d8a13691907b00cfba02389ac63a78b31726",
+    "role": "配套样式：布局、配色、交互状态及响应式规则；不承担 Agent 推理",
+    "symbols": []
+  },
+  {
+    "path": "frontend/src/pages/index/index.tsx",
+    "lines": 117,
+    "sha256": "eaef86ba82b7768f51c0795994b55b1ad985f97703c520e29de99251dc68aff8",
+    "role": "index 页面：加载数据、用户操作和渲染",
+    "symbols": [
+      {
+        "name": "Index",
+        "line": 22
+      }
+    ]
+  },
+  {
+    "path": "frontend/src/pages/knowledge/index.module.scss",
+    "lines": 176,
+    "sha256": "6ba4c0ccba1e49d93e584315a8c7e9598941e3f87f2e9bd8831d711ece70b0f5",
+    "role": "配套样式：布局、配色、交互状态及响应式规则；不承担 Agent 推理",
+    "symbols": []
+  },
+  {
+    "path": "frontend/src/pages/knowledge/index.tsx",
+    "lines": 535,
+    "sha256": "0e01949a1ee540b3279f8b88a663a5bb528a9436d089157ec909d4f8815b96d1",
+    "role": "知识库与文档 页面：加载数据、用户操作和渲染",
+    "symbols": [
+      {
+        "name": "KnowledgePage",
+        "line": 57
+      },
+      {
+        "name": "formatFileSize",
+        "line": 530
+      }
+    ]
+  },
+  {
+    "path": "frontend/src/pages/memory/index.module.scss",
+    "lines": 137,
+    "sha256": "87a4811a6e8c87a3cdcf4223b938f9a747f7c3d67495e92bac67e88daaabc464",
+    "role": "配套样式：布局、配色、交互状态及响应式规则；不承担 Agent 推理",
+    "symbols": []
+  },
+  {
+    "path": "frontend/src/pages/memory/index.tsx",
+    "lines": 291,
+    "sha256": "c8f79760cc883218a8e7c9f216299ba9688b5110eeda2aea31e34fde42ba5689",
+    "role": "长期记忆 页面：加载数据、用户操作和渲染",
+    "symbols": [
+      {
+        "name": "MemoryPage",
+        "line": 45
+      }
+    ]
+  },
+  {
+    "path": "frontend/src/pages/news/index.module.scss",
+    "lines": 226,
+    "sha256": "c7e8fb6920de27bad5515c516f8cad7d9b0f605f19afb1dc0e66c66bf0d451e7",
+    "role": "配套样式：布局、配色、交互状态及响应式规则；不承担 Agent 推理",
+    "symbols": []
+  },
+  {
+    "path": "frontend/src/pages/news/index.tsx",
+    "lines": 330,
+    "sha256": "3622bf2f137888389e68937221f5807f895dfa077772e176c22578388015c833",
+    "role": "新闻与采集 页面：加载数据、用户操作和渲染",
+    "symbols": [
+      {
+        "name": "NewsPage",
+        "line": 44
+      }
+    ]
+  },
+  {
+    "path": "frontend/src/router/context.ts",
+    "lines": 11,
+    "sha256": "56b008237333ff7e80855efcad275915fb2e234ff56dc5e9c69245e8a5019b35",
+    "role": "浏览器路由、上下文或 query hook；页面级导航",
+    "symbols": [
+      {
+        "name": "RouterContext",
+        "line": 9
+      }
+    ]
+  },
+  {
+    "path": "frontend/src/router/hook.ts",
+    "lines": 29,
+    "sha256": "def7472e572b9d67a2ba2097720359442c88928d7a41c54f8b816d9a4f91e1d2",
+    "role": "浏览器路由、上下文或 query hook；页面级导航",
+    "symbols": [
+      {
+        "name": "useRoute",
+        "line": 11
+      },
+      {
+        "name": "useQuery",
+        "line": 21
+      }
+    ]
+  },
+  {
+    "path": "frontend/src/router/index.tsx",
+    "lines": 16,
+    "sha256": "6defb759ab22a1897e3644f4a2a821378e544ed4b01925ceb4fcaaf92da69a3a",
+    "role": "浏览器路由、上下文或 query hook；页面级导航",
+    "symbols": [
+      {
+        "name": "Router",
+        "line": 10
+      }
+    ]
+  },
+  {
+    "path": "frontend/src/router/routes.tsx",
+    "lines": 103,
+    "sha256": "03cc3b7b50235cb7b6f55fd95701302141266f3e292919853e1dca5144663a60",
+    "role": "浏览器路由、上下文或 query hook；页面级导航",
+    "symbols": [
+      {
+        "name": "IRouteObject",
+        "line": 25
+      },
+      {
+        "name": "routes",
+        "line": 33
+      },
+      {
+        "name": "router",
+        "line": 78
+      }
+    ]
+  },
+  {
+    "path": "frontend/src/store/auth.ts",
+    "lines": 80,
+    "sha256": "b902606ff5baaa0f113154cd5a37fb2097da4d8647c8cb80b4676a3c7da23e1a",
+    "role": "登录注册身份 Valtio 状态/动作/本地持久化",
+    "symbols": [
+      {
+        "name": "UserInfo",
+        "line": 8
+      },
+      {
+        "name": "loadAuthState",
+        "line": 25
+      },
+      {
+        "name": "saveAuthState",
+        "line": 42
+      },
+      {
+        "name": "authState",
+        "line": 50
+      },
+      {
+        "name": "authActions",
+        "line": 61
+      }
+    ]
+  },
+  {
+    "path": "frontend/src/store/device.ts",
+    "lines": 60,
+    "sha256": "cca2720ff09af0e862dc7c54f8cb2a3b06b2506239deadaff2e6a174faa2c4af",
+    "role": "搜索模式与设备偏好 Valtio 状态/动作/本地持久化",
+    "symbols": [
+      {
+        "name": "SearchMode",
+        "line": 10
+      },
+      {
+        "name": "deviceState",
+        "line": 59
+      },
+      {
+        "name": "deviceActions",
+        "line": 60
+      }
+    ]
+  },
+  {
+    "path": "frontend/src/store/industry.ts",
+    "lines": 176,
+    "sha256": "1c4e58a4402bd601482003bf56cbe0e288d2e17340f0d32cdfb794cfac20e1fa",
+    "role": "行业选择与配置 Valtio 状态/动作/本地持久化",
+    "symbols": [
+      {
+        "name": "IndustryConfig",
+        "line": 12
+      },
+      {
+        "name": "INDUSTRY_CONFIGS",
+        "line": 25
+      },
+      {
+        "name": "IndustryState",
+        "line": 125
+      },
+      {
+        "name": "industryState",
+        "line": 141
+      },
+      {
+        "name": "getCurrentIndustry",
+        "line": 155
+      },
+      {
+        "name": "setCurrentIndustry",
+        "line": 164
+      },
+      {
+        "name": "getIndustryOptions",
+        "line": 170
+      }
+    ]
+  },
+  {
+    "path": "frontend/src/store/knowledge.ts",
+    "lines": 124,
+    "sha256": "c1777b680416f6751f4c0d3c0a5416bb6dcf8bfa552635040a2d93472b8adbde",
+    "role": "知识库与文档 Valtio 状态/动作/本地持久化",
+    "symbols": [
+      {
+        "name": "knowledgeState",
+        "line": 17
+      },
+      {
+        "name": "knowledgeActions",
+        "line": 24
+      }
+    ]
+  },
+  {
+    "path": "frontend/src/store/session.ts",
+    "lines": 113,
+    "sha256": "9a003213f52dd232993ec6b815b446b2cd2e0240eefde93710303cc3537411fa",
+    "role": "会话和消息 Valtio 状态/动作/本地持久化",
+    "symbols": [
+      {
+        "name": "sessionState",
+        "line": 24
+      },
+      {
+        "name": "sessionActions",
+        "line": 31
+      }
+    ]
+  },
+  {
+    "path": "frontend/src/store/storage.ts",
+    "lines": 15,
+    "sha256": "1828905f11037cb839a3f616cc21cf77e87d8f2e5f0043b655cabb7b6cc871d3",
+    "role": "storage Valtio 状态/动作/本地持久化",
+    "symbols": []
+  },
+  {
+    "path": "frontend/src/store/valtio-persist.ts",
+    "lines": 355,
+    "sha256": "7109c537448e02fde63b61227eeda423f8d8bd41c7cafd94ca6b1550175b51fb",
+    "role": "Valtio 状态持久化、路径策略与版本迁移",
+    "symbols": [
+      {
+        "name": "ProxyPersistStorageEngine",
+        "line": 10
+      },
+      {
+        "name": "proxyWithPersist",
+        "line": 74
+      },
+      {
+        "name": "loadPath",
+        "line": 136
+      }
+    ]
+  },
+  {
+    "path": "frontend/src/utils/index.ts",
+    "lines": 6,
+    "sha256": "aa79a4498e0628097a00da055942f8b641caf9f355a32b460ae44e1edb6c6191",
+    "role": "入口/常量/导出定义",
+    "symbols": []
+  },
+  {
+    "path": "frontend/src/utils/usePageTransport.ts",
+    "lines": 35,
+    "sha256": "024687c9a59fbbd221fb8470db7d859d3ce31ae2411ca3f6cad0e56a24baa519",
+    "role": "内存 Map 传递跨页面一次性输入",
+    "symbols": [
+      {
+        "name": "PageTransportKey",
+        "line": 12
+      },
+      {
+        "name": "usePageTransport",
+        "line": 18
+      },
+      {
+        "name": "setPageTransport",
+        "line": 33
+      }
+    ]
+  },
+  {
+    "path": "frontend/src/vite-env.d.ts",
+    "lines": 12,
+    "sha256": "68d6c645f30d22e4a9c1f1c7cd84e8b1a49b794ec477fc7ffe0b2c1b6be392e5",
+    "role": "Vite 与全局浏览器类型声明",
+    "symbols": []
+  },
+  {
+    "path": "frontend/tsconfig.app.json",
+    "lines": 33,
+    "sha256": "56cbb0c3b3c1902550256d09c644abb09ebe9ce1098b5c8fedd1ad84f7f79f31",
+    "role": "工程配置/类型或静态页面数据：tsconfig.app.json",
+    "symbols": []
+  },
+  {
+    "path": "frontend/tsconfig.json",
+    "lines": 17,
+    "sha256": "b3ff28e241f4eb552d45c2f7869581e14cffc92a28541eec2b52fe7593a195b7",
+    "role": "工程配置/类型或静态页面数据：tsconfig.json",
+    "symbols": []
+  },
+  {
+    "path": "frontend/tsconfig.node.json",
+    "lines": 24,
+    "sha256": "d417b0be3b2264c26a4865d3a9ef788e8e7229da62ef2a88ed41a81e04eff668",
+    "role": "工程配置/类型或静态页面数据：tsconfig.node.json",
+    "symbols": []
+  },
+  {
+    "path": "frontend/vite.config.ts",
+    "lines": 41,
+    "sha256": "7ecfaebe1fb1e2259f22d799044b2c7a3ce60186adb24313e30e683c00474d07",
+    "role": "Vite 插件、5183 端口和 API 代理",
+    "symbols": []
+  },
+  {
+    "path": "start-services.sh",
+    "lines": 194,
+    "sha256": "c0b75c0e6ff9d2a9bc5e404e9266fdafc8fe348c7ed46efbb54d8fc8eac421d7",
+    "role": "Docker 服务启停/健康检查/日志/清理；clean 会删除数据卷",
+    "symbols": []
+  }
+]

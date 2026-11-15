@@ -1,0 +1,193 @@
+[
+  {
+    "pdf_page": 4,
+    "printed_page": null,
+    "category": "目录",
+    "description": "多栏目录",
+    "anchors": [
+      "第一单元",
+      "第二单元",
+      "第三单元",
+      "猎人海力布"
+    ]
+  },
+  {
+    "pdf_page": 5,
+    "printed_page": null,
+    "category": "目录",
+    "description": "目录续页",
+    "anchors": [
+      "第五单元",
+      "第六单元",
+      "第七单元",
+      "长相思"
+    ]
+  },
+  {
+    "pdf_page": 9,
+    "printed_page": 4,
+    "category": "普通课文",
+    "description": "正文与拼音",
+    "anchors": [
+      "落花生",
+      "我们家的后园有半亩空地",
+      "花生的好处很多"
+    ]
+  },
+  {
+    "pdf_page": 25,
+    "printed_page": 20,
+    "category": "图片文字",
+    "description": "大段正文被归入图片块",
+    "anchors": [
+      "蔺相如再次上前要求",
+      "秦王还是拒绝",
+      "廉颇静下心来想了想"
+    ]
+  },
+  {
+    "pdf_page": 36,
+    "printed_page": 31,
+    "category": "单元页",
+    "description": "装饰背景短文本",
+    "anchors": [
+      "第三单元",
+      "民间故事",
+      "创造性地复述故事"
+    ]
+  },
+  {
+    "pdf_page": 55,
+    "printed_page": 50,
+    "category": "古诗",
+    "description": "两首古诗与双栏注释",
+    "anchors": [
+      "示儿",
+      "死去元知万事空",
+      "家祭无忘告乃翁",
+      "题临安邸",
+      "直把杭州作汴州"
+    ]
+  },
+  {
+    "pdf_page": 56,
+    "printed_page": 51,
+    "category": "古诗",
+    "description": "古诗注释与练习",
+    "anchors": [
+      "己亥杂诗",
+      "九州生气恃风雷",
+      "万马齐喑究可哀",
+      "不拘一格降人材"
+    ]
+  },
+  {
+    "pdf_page": 57,
+    "printed_page": 52,
+    "category": "文言与注释",
+    "description": "正文与右栏注释",
+    "anchors": [
+      "少年中国说",
+      "少年智则国智",
+      "红日初升",
+      "前途似海"
+    ]
+  },
+  {
+    "pdf_page": 61,
+    "printed_page": 56,
+    "category": "现代诗",
+    "description": "诗歌脚注与练习",
+    "anchors": [
+      "七子之歌",
+      "闻一多",
+      "三百年来梦寐不忘的生母",
+      "母亲我要回来"
+    ]
+  },
+  {
+    "pdf_page": 62,
+    "printed_page": 57,
+    "category": "现代诗",
+    "description": "两首诗与长脚注",
+    "anchors": [
+      "香港",
+      "母亲啊快让我躲入你的怀抱",
+      "和平宣言",
+      "一九三七祸从天降"
+    ]
+  },
+  {
+    "pdf_page": 75,
+    "printed_page": 70,
+    "category": "说明文练习",
+    "description": "正文与侧栏",
+    "anchors": [
+      "交流平台",
+      "说明性文章可以帮助我们认识事物",
+      "这座电视塔高368米"
+    ]
+  },
+  {
+    "pdf_page": 78,
+    "printed_page": 73,
+    "category": "步骤说明",
+    "description": "步骤与侧栏",
+    "anchors": [
+      "风向袋的制作",
+      "第一准备竹竿",
+      "第二缝制口袋",
+      "风向袋飘动的反方向就是风向"
+    ]
+  },
+  {
+    "pdf_page": 97,
+    "printed_page": 92,
+    "category": "古诗",
+    "description": "两首古诗和双栏注释",
+    "anchors": [
+      "山居秋暝",
+      "空山新雨后",
+      "随意春芳歇",
+      "枫桥夜泊",
+      "夜半钟声到客船"
+    ]
+  },
+  {
+    "pdf_page": 98,
+    "printed_page": 93,
+    "category": "古词",
+    "description": "长相思分块错误",
+    "anchors": [
+      "长相思",
+      "山一程水一程",
+      "夜深千帐灯",
+      "聒碎乡心梦不成",
+      "故园无此声"
+    ]
+  },
+  {
+    "pdf_page": 122,
+    "printed_page": 117,
+    "category": "生字表",
+    "description": "汉字拼音多栏表",
+    "anchors": [
+      "识字表",
+      "鹭嫌嵌匣嗜",
+      "璧臣强诺",
+      "蓝色的字是多音字"
+    ]
+  },
+  {
+    "pdf_page": 128,
+    "printed_page": 123,
+    "category": "词语表",
+    "description": "密集多栏词语",
+    "anchors": [
+      "猎物酬谢珍宝",
+      "嫂子剩饭床铺",
+      "毁灭不可估量损失",
+      "松鼠乖巧清秀"
+    ]
+  }
+]

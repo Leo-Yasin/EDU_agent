@@ -1,0 +1,39 @@
+/**
+ * Copyright © 2026 深圳市深维智见教育科技有限公司 版权所有
+ * 未经授权，禁止转售或仿制。
+ */
+
+.index-page { max-width: 1280px; margin: auto; padding: 28px 48px 20px; box-sizing: border-box; }
+.page-top { display: flex; justify-content: space-between; padding-bottom: 26px; font-size: 12px; color: var(--edu-muted); border-bottom: 1px solid var(--edu-border); }
+.top-note { letter-spacing: 2px; }
+.hero { display: grid; grid-template-columns: 1.3fr 1fr; align-items: center; padding: 55px 0 48px; gap: 20px; }
+.eyebrow { color: var(--edu-green); font-size: 12px; letter-spacing: 1px; display: flex; align-items: center; gap: 8px; }
+.eyebrow > span { width: 6px; height: 6px; border-radius: 50%; background: #80936e; }
+.hero h1 { font-family: 'Songti SC', 'STSong', Georgia, serif; font-size: clamp(30px, 3.1vw, 46px); font-weight: 600; letter-spacing: 1px; line-height: 1.55; margin: 20px 0; color: #344636; }
+.hero h1 span { color: var(--edu-clay); }
+.hero p { font-size: 14px; line-height: 2; color: var(--edu-muted); }
+.hero-actions { display: flex; gap: 12px; margin-top: 28px; flex-wrap: wrap; :global(.ant-btn) { height: 46px; border-radius: 12px; padding-inline: 20px; font-size: 13px; } }
+.topic-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; span { font-size: 11px; color: #7b806e; padding: 4px 10px; border: 1px solid #e5e5da; border-radius: 6px; } }
+.hero-art { position: relative; min-width: 0; svg { width: 100%; position: relative; z-index: 1; } }
+.art-orbit { position: absolute; inset: 4% 4% 12%; border-radius: 50%; background: #e9eddf; }
+.art-note { position: absolute; top: 14%; left: 0; z-index: 2; display: flex; align-items: center; gap: 12px; background: #fffdf7; border: 1px solid #e3e6d7; padding: 13px 18px; border-radius: 12px; box-shadow: 0 8px 25px #414e2b08; transform: rotate(-5deg); font-size: 13px; color: #506448; small { display: block; font-size: 10px; color: #929882; margin-top: 3px; } }
+.art-star { position: absolute; right: 0; top: 2%; color: var(--edu-clay); font-size: 36px; }
+.art-caption { text-align: center; color: #889077; font-size: 11px; letter-spacing: 1px; }
+.tools-section { border-top: 1px solid var(--edu-border); padding-top: 28px; }
+.section-heading { display: flex; align-items: end; justify-content: space-between; gap: 16px; margin-bottom: 22px; h2 { font-size: 21px; font-weight: 500; margin: 7px 0 0; } > span { color: #898c7e; font-size: 12px; } }
+.tool-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.tool-card { text-align: left; background: #fffefb; border: 1px solid var(--edu-border); border-radius: 16px; padding: 24px; cursor: pointer; color: var(--edu-ink); transition: transform .2s, box-shadow .2s, border-color .2s;
+ &:hover { transform: translateY(-4px); border-color: #b4bea9; box-shadow: 0 12px 24px #35452b08; }
+ h3 { margin: 19px 0 9px; font-size: 17px; font-weight: 600; }
+ p { font-size: 12px; color: var(--edu-muted); line-height: 1.9; margin: 0; }
+}
+.tool-icon { display: inline-flex; padding: 11px; border-radius: 12px; background: #eaf0e4; color: #59734e; font-size: 20px; }
+.sand .tool-icon { background: #f2ecd9; color: #998053; }
+.clay .tool-icon { background: #f5e8dd; color: #ac795c; }
+.tool-label { float: right; font-size: 11px; color: #969889; padding-top: 11px; }
+.tool-link { display: flex; align-items: center; justify-content: space-between; border-top: 1px solid #efeee5; padding-top: 15px; margin-top: 24px; color: var(--edu-green); font-size: 12px; }
+.page-footer { display: flex; justify-content: space-between; align-items: center; padding-top: 22px; color: #929484; font-size: 11px; :global(.ant-btn) { font-size: 12px; color: #7b816e; } }
+@media (min-width: 1500px) { .hero { padding-block: 70px; } }
+@media (max-width: 800px) { .index-page { padding: 24px; } .hero { grid-template-columns: 1fr; padding: 32px 0; } .hero-art { display: none; } .tool-grid { grid-template-columns: 1fr; } .section-heading > span, .top-note { display: none; } .tool-card { padding: 20px; } .page-footer { flex-direction: column; gap: 8px; } }
+
+@media (max-width: 500px) { .hero h1 { font-size: 24px; letter-spacing: 0; } .hero p { font-size: 13px; } }

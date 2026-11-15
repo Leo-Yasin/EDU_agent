@@ -1,0 +1,15 @@
+{
+  "source": "F:\\AI\\S4\\6industry_information_assistant\\industry_information_assistant\\EDU_Agent\\doc\\教材\\Chinese(fifth_1).pdf",
+  "source_sha256": "5281981352c56474ce06801bb67dbdec8197cbfc0c75ca43cc039dd61bc06722",
+  "status": "parsed",
+  "tier": "flash",
+  "ocr_mode": "txt",
+  "pages": "all",
+  "zip": "F:\\AI\\S4\\6industry_information_assistant\\industry_information_assistant\\EDU_Agent\\doc\\rag\\data\\mineru\\Chinese(fifth_1).zip",
+  "extracted_dir": "F:\\AI\\S4\\6industry_information_assistant\\industry_information_assistant\\EDU_Agent\\doc\\rag\\data\\mineru\\Chinese(fifth_1)",
+  "markdown": "F:\\AI\\S4\\6industry_information_assistant\\industry_information_assistant\\EDU_Agent\\doc\\rag\\data\\mineru\\Chinese(fifth_1)\\markdown.md",
+  "structured_content": "F:\\AI\\S4\\6industry_information_assistant\\industry_information_assistant\\EDU_Agent\\doc\\rag\\data\\mineru\\Chinese(fifth_1)\\structured_content.json",
+  "middle_json": "F:\\AI\\S4\\6industry_information_assistant\\industry_information_assistant\\EDU_Agent\\doc\\rag\\data\\mineru\\Chinese(fifth_1)\\middle_json.json",
+  "elapsed_seconds": 37.53,
+  "completed_at": "2026-09-20T11:44:24.243464+00:00"
+}

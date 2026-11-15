@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "edu-agent"
+version = "0.1.0"
+description = "EDU Agent 教育文档处理与 RAG 数据管道"
+requires-python = ">=3.10"
+
+[project.scripts]
+edu-mineru = "edu_agent.data_pipeline.mineru_extractor:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

@@ -1,0 +1,52 @@
+{
+  "scope": "isolated local diagnostics; no network, DB or LLM",
+  "results": [
+    {
+      "name": "checkpoint_queue_serialization",
+      "observed": true,
+      "detail": "Object of type Queue is not JSON serializable"
+    },
+    {
+      "name": "trend_statistics_shadowing",
+      "observed": true,
+      "detail": {
+        "success": false,
+        "error": "'dict' object has no attribute 'mean'",
+        "insights": [],
+        "statistics": {},
+        "visualization_hint": "none"
+      }
+    },
+    {
+      "name": "scout_first_three_static",
+      "observed": true,
+      "detail": "静态检查：只调度 pending_sections[:3]；不代表完成真实检索。"
+    },
+    {
+      "name": "manual_runner_static",
+      "observed": true,
+      "detail": "静态检查：公开异步运行路径调用 _run_simplified。"
+    },
+    {
+      "name": "reference_contract_fixture",
+      "observed": true,
+      "detail": {
+        "backend": {
+          "title": "fixture",
+          "link": "https://example.org/source"
+        },
+        "frontend_link": "",
+        "scope": "等价字段映射夹具；不是浏览器集成测试"
+      }
+    },
+    {
+      "name": "utf8_chunk_fixture",
+      "observed": true,
+      "detail": {
+        "separate_decode": "���业",
+        "whole_decode": "行业",
+        "scope": "UTF-8 分块原理夹具；浏览器须用 TextDecoder stream:true 验证"
+      }
+    }
+  ]
+}

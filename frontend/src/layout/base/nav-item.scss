@@ -1,0 +1,23 @@
+/**
+ * Copyright © 2026 深圳市深维智见教育科技有限公司 版权所有
+ * 未经授权，禁止转售或仿制。
+ */
+
+.base-layout-nav__item {
+  display: flex; align-items: center; gap: 13px; min-height: 48px;
+  padding: 0 16px; border-radius: 12px; color: #697363; text-decoration: none;
+  transition: background .18s, color .18s; position: relative;
+  &:hover { background: #e6e9dd; color: #334d3b; }
+  &.active { background: #dde6d6; color: #314f3b; font-weight: 600;
+    &::after { content: ''; position: absolute; right: 12px; width: 5px; height: 5px; background: #5d7d5e; border-radius: 50%; }
+  }
+  .base-layout-nav__item-icon { display: block; width: 21px; height: 21px; opacity: .72; }
+  .base-layout-nav__item-label { font-size: 13px; white-space: nowrap; }
+  .base-layout-nav__item-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--edu-clay); }
+}
+@media (max-width: 1100px) {
+  .base-layout-nav__item { flex-direction: column; gap: 4px; padding: 9px 2px; min-height: 46px;
+    &.active::after { display: none; }
+    .base-layout-nav__item-label { font-size: 10px; }
+  }
+}

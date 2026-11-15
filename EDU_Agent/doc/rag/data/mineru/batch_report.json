@@ -1,0 +1,31 @@
+{
+  "created_at": "2026-09-20T11:46:18.382069+00:00",
+  "input_dir": "F:\\AI\\S4\\6industry_information_assistant\\industry_information_assistant\\EDU_Agent\\doc\\教材",
+  "output_root": "F:\\AI\\S4\\6industry_information_assistant\\industry_information_assistant\\EDU_Agent\\doc\\rag\\data\\mineru",
+  "pages": "all",
+  "success_count": 1,
+  "failure_count": 1,
+  "results": [
+    {
+      "source": "F:\\AI\\S4\\6industry_information_assistant\\industry_information_assistant\\EDU_Agent\\doc\\教材\\Chinese(fifth_1).pdf",
+      "source_sha256": "5281981352c56474ce06801bb67dbdec8197cbfc0c75ca43cc039dd61bc06722",
+      "status": "parsed",
+      "tier": "flash",
+      "ocr_mode": "txt",
+      "pages": "all",
+      "zip": "F:\\AI\\S4\\6industry_information_assistant\\industry_information_assistant\\EDU_Agent\\doc\\rag\\data\\mineru\\Chinese(fifth_1).zip",
+      "extracted_dir": "F:\\AI\\S4\\6industry_information_assistant\\industry_information_assistant\\EDU_Agent\\doc\\rag\\data\\mineru\\Chinese(fifth_1)",
+      "markdown": "F:\\AI\\S4\\6industry_information_assistant\\industry_information_assistant\\EDU_Agent\\doc\\rag\\data\\mineru\\Chinese(fifth_1)\\markdown.md",
+      "structured_content": "F:\\AI\\S4\\6industry_information_assistant\\industry_information_assistant\\EDU_Agent\\doc\\rag\\data\\mineru\\Chinese(fifth_1)\\structured_content.json",
+      "middle_json": "F:\\AI\\S4\\6industry_information_assistant\\industry_information_assistant\\EDU_Agent\\doc\\rag\\data\\mineru\\Chinese(fifth_1)\\middle_json.json",
+      "elapsed_seconds": 37.53,
+      "completed_at": "2026-09-20T11:44:24.243464+00:00"
+    }
+  ],
+  "failures": [
+    {
+      "source": "F:\\AI\\S4\\6industry_information_assistant\\industry_information_assistant\\EDU_Agent\\doc\\教材\\Maths(ninth_2).pdf",
+      "error": "CalledProcessError(3221225477, ['F:\\\\AI\\\\S4\\\\6industry_information_assistant\\\\industry_information_assistant\\\\EDU_Agent\\\\.mineru\\\\Scripts\\\\mineru-kit.exe', 'parse', 'F:\\\\AI\\\\S4\\\\6industry_information_assistant\\\\industry_information_assistant\\\\EDU_Agent\\\\doc\\\\教材\\\\Maths(ninth_2).pdf', '--output', 'F:\\\\AI\\\\S4\\\\6industry_information_assistant\\\\industry_information_assistant\\\\EDU_Agent\\\\doc\\\\rag\\\\data\\\\mineru\\\\Maths(ninth_2).zip', '--format', 'zip', '--pages', 'all', '--tier', 'standard', '--ocr-mode', 'auto', '--verbose'])"
+    }
+  ]
+}

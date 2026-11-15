@@ -1,0 +1,27 @@
+/**
+ * Copyright © 2026 深圳市深维智见教育科技有限公司 版权所有
+ * 未经授权，禁止转售或仿制。
+ */
+
+.ant-btn-color-primary.ant-btn-variant-text {
+  --ant-color-link: var(
+    --ant-color-primary
+  ); //  antd 错误地将 text/primary 颜色设为了 ant-color-link
+}
+
+
+.ant-dropdown-menu { background: var(--edu-paper); color: var(--edu-ink); }
+.ant-card { box-shadow: 0 3px 14px #44502f04; }
+.ant-card, .ant-modal-content { border-color: var(--edu-border); }
+.ant-table-wrapper .ant-table-thead > tr > th { background: #eff1e6; color: #5c6854; }
+.ant-empty-description { color: var(--edu-muted); }
+.ant-btn-primary { box-shadow: 0 3px 8px #486b5614; }
+.education-database { border-radius: 20px; border: 1px solid var(--edu-border); margin: 24px; min-height: calc(100vh - 50px) !important; overflow: hidden; }
+@media (max-width: 700px) { .education-database { margin: 12px; border-radius: 12px; } .education-database__tables { width: 150px !important; } }
+
+.education-database__query { width: min(520px, 100%); .ant-input-affix-wrapper { flex: 1; min-width: 0; width: auto !important; } }
+
+@media (max-width: 700px) {
+ .education-database__workspace { flex-direction: column; }
+ .education-database__tables { width: 100% !important; flex: none; max-height: 200px; overflow: auto; border-right: 0 !important; border-bottom: 1px solid var(--edu-border); }
+}

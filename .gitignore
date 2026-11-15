@@ -1,0 +1,82 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+env/
+.venv/
+*.egg-info/
+dist/
+build/
+
+# Node.js
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Environment files
+.env
+.env.local
+.env.*.local
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# Build outputs
+frontend/dist/
+
+# Langfuse (third-party)
+langfuse/
+
+# Cache
+.cache/
+*.cache
+USER_ACTION.md
+
+# EDUagent regenerated extraction and experiment intermediates
+EDU_Agent/doc/rag/data/mineru/Chinese(fifth_1)/images/
+EDU_Agent/doc/rag/data/mineru/Chinese(fifth_1)/markdown.md
+EDU_Agent/doc/rag/data/mineru/Chinese(fifth_1)/middle_json.json
+EDU_Agent/doc/rag/data/mineru/Chinese(fifth_1)/model_output.json
+EDU_Agent/doc/rag/data/mineru/Chinese(fifth_1)/structured_content.json
+EDU_Agent/doc/test/final_output/basic_raw/
+EDU_Agent/doc/test/outputs/basic/
+EDU_Agent/doc/test/outputs/flash/
+EDU_Agent/doc/test/results/page_text/
+
+# Local credentials and runtime data
+.env.*
+!.env.example
+!.env.sample
+!.env.template
+*.pem
+*.key
+*.p12
+*.pfx
+.mineru/
+.pytest_cache/
+.ruff_cache/
+*.tsbuildinfo
+backend/tmp/
+backend/uploads/
+backend/chat_attachments/
+backend/knowledge_uploads/
+# Reproducible extraction archives (original textbooks remain versioned)
+EDU_Agent/doc/test/final_output/*.zip
+EDU_Agent/doc/rag/data/mineru/*.zip
+EDU_Agent/doc/test/outputs/*.zip

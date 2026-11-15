@@ -1,0 +1,13 @@
+{
+  "created_at": "2026-09-21T09:49:33.596565+00:00",
+  "source_pdf": "F:\\AI\\S4\\6industry_information_assistant\\industry_information_assistant\\EDU_Agent\\doc\\教材\\Chinese(fifth_1).pdf",
+  "tier": "basic",
+  "ocr_mode": "auto",
+  "page_count": 131,
+  "removed_pinyin_fragments": 452,
+  "empty_clean_pages": [],
+  "raw_page_directory": "F:\\AI\\S4\\6industry_information_assistant\\industry_information_assistant\\EDU_Agent\\doc\\test\\final_output\\page_text_raw",
+  "clean_page_directory": "F:\\AI\\S4\\6industry_information_assistant\\industry_information_assistant\\EDU_Agent\\doc\\test\\final_output\\page_text_clean",
+  "combined_text": "F:\\AI\\S4\\6industry_information_assistant\\industry_information_assistant\\EDU_Agent\\doc\\test\\final_output\\Chinese_fifth_1_clean.txt",
+  "rag_jsonl": "F:\\AI\\S4\\6industry_information_assistant\\industry_information_assistant\\EDU_Agent\\doc\\test\\final_output\\Chinese_fifth_1_clean.jsonl"
+}

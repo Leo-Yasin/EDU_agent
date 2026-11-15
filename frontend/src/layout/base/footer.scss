@@ -1,0 +1,112 @@
+/**
+ * Copyright © 2026 深圳市深维智见教育科技有限公司 版权所有
+ * 未经授权，禁止转售或仿制。
+ */
+
+.base-layout-footer {
+  flex-shrink: 0;
+  align-self: center;
+  display: flex;
+  justify-content: center;
+  position: relative;
+  gap: 16px;
+  padding: 16px 0;
+}
+
+.user-avatar-wrapper {
+  cursor: pointer;
+  transition: transform 0.15s ease;
+
+  &:hover {
+    transform: scale(1.05);
+  }
+
+  .user-avatar {
+    background: #6d8063;
+    color: #fff;
+    font-weight: 500;
+    border: none;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+  }
+}
+
+// 用户下拉菜单 - 覆盖全局暗色主题
+:global {
+  .user-dropdown-overlay {
+    .ant-dropdown-menu {
+      min-width: 165px;
+      padding: 5px;
+      border-radius: 8px;
+      color: #333 !important;
+      background: #fff !important;
+      background-color: #fff !important;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12) !important;
+      --ant-color-bg-elevated: #fff;
+      --ant-color-text: #333;
+      --ant-control-item-bg-hover: #f0f7ff;
+    }
+
+    .ant-dropdown-menu-item {
+      border-radius: 4px;
+      padding: 8px 10px;
+      color: #333 !important;
+      background: transparent !important;
+      background-color: transparent !important;
+
+      &:hover {
+        background: #f0f7ff !important;
+        background-color: #f0f7ff !important;
+      }
+    }
+
+    .ant-dropdown-menu-item-disabled {
+      cursor: default;
+      opacity: 1;
+      color: #333 !important;
+
+      &:hover {
+        background: transparent !important;
+        background-color: transparent !important;
+      }
+    }
+
+    .ant-dropdown-menu-item-danger {
+      color: #e07070 !important;
+
+      &:hover {
+        background: #fdf5f5 !important;
+        background-color: #fdf5f5 !important;
+        color: #d06060 !important;
+      }
+    }
+
+    .ant-dropdown-menu-item-divider {
+      background: #f0f0f0 !important;
+      background-color: #f0f0f0 !important;
+    }
+  }
+}
+
+.user-menu-info {
+  padding: 2px 0;
+
+  .user-menu-name {
+    font-weight: 500;
+    font-size: 13px;
+    color: #333;
+    margin-bottom: 1px;
+  }
+
+  .user-menu-email {
+    font-size: 11px;
+    color: #999;
+  }
+}
+
+.base-layout-footer { margin: 0 14px; padding: 18px 0 0; border-top: 1px solid var(--edu-border); align-self: stretch; justify-content: flex-start; }
+.user-avatar-wrapper { display: flex; align-items: center; gap: 10px; padding: 0 8px; }
+.user-account-label { color: var(--edu-ink); font-size: 13px; max-width: 115px; overflow: hidden; text-overflow: ellipsis; }
+.user-account-label small { display: block; font-size: 11px; color: var(--edu-muted); margin-top: 2px; }
+@media (max-width: 1100px) { .user-account-label { display: none; } .base-layout-footer { justify-content: center; margin: 0 8px; } .user-avatar-wrapper { padding: 0; } }
+
+button.user-avatar-wrapper { border: 0; background: transparent; text-align: left; font: inherit; }

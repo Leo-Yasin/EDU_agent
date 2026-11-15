@@ -1,0 +1,31 @@
+[
+  {
+    "tier": "flash",
+    "status": "skipped_existing",
+    "elapsed_seconds": 0.0,
+    "zip": "F:\\AI\\S4\\6industry_information_assistant\\industry_information_assistant\\EDU_Agent\\doc\\test\\outputs\\flash.zip"
+  },
+  {
+    "tier": "basic",
+    "status": "parsed",
+    "elapsed_seconds": 37.84,
+    "zip": "F:\\AI\\S4\\6industry_information_assistant\\industry_information_assistant\\EDU_Agent\\doc\\test\\outputs\\basic.zip",
+    "log": "F:\\AI\\S4\\6industry_information_assistant\\industry_information_assistant\\EDU_Agent\\doc\\test\\outputs\\basic.log"
+  },
+  {
+    "tier": "standard",
+    "status": "failed",
+    "return_code": 3221225477,
+    "elapsed_seconds": 41.45,
+    "log": "F:\\AI\\S4\\6industry_information_assistant\\industry_information_assistant\\EDU_Agent\\doc\\test\\outputs\\standard.log",
+    "error_tail": " to 99, abort\n0.03.116.536 W load: control-looking token: 128247 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden\n0.03.861.461 W load_hparams: Qwen-VL models require at minimum 1024 image tokens to function correctly on grounding tasks\n0.03.861.477 W load_hparams: if you encounter problems with accuracy, try adding --image-min-tokens 1024\n0.03.861.478 W load_hparams: more info: https://github.com/ggml-org/llama.cpp/issues/16842\n\nggml_vulkan: Device memory allocation of size 280056832 failed.\nggml_vulkan: vk::Device::allocateMemory: ErrorOutOfDeviceMemory\n0.05.281.243 E ggml_gallocr_reserve_n_impl: failed to allocate Vulkan1 buffer of size 280056832\n\u001b[32m2026-09-21 15:50:20.254\u001b[0m | \u001b[1mINFO    \u001b[0m | \u001b[36mmineru.model.vlm.runtime\u001b[0m:\u001b[36m_create_model\u001b[0m:\u001b[36m348\u001b[0m - \u001b[1mget llama-cpp-engine predictor cost: 5.5s\u001b[0m\n\u001b[32m2026-09-21 15:50:20.254\u001b[0m | \u001b[1mINFO    \u001b[0m | \u001b[36mmineru.backend.analysis.pdf.window\u001b[0m:\u001b[36m_log_processing_window_plan\u001b[0m:\u001b[36m118\u001b[0m - \u001b[1mHybrid processing-window run. page_count=16, window_size=64, total_windows=1\u001b[0m\n\u001b[32m2026-09-21 15:50:23.551\u001b[0m | \u001b[1mINFO    \u001b[0m | \u001b[36mmineru.backend.analysis.pdf.window\u001b[0m:\u001b[36m_log_processing_window\u001b[0m:\u001b[36m126\u001b[0m - \u001b[1mHybrid processing window 1/1: pages 1-16/16 (16 pages)\u001b[0m\n\nLayout Predict:   0%|          | 0/16 [00:00<?, ?it/s]\nLayout Predict:  12%|█▎        | 2/16 [00:02<00:18,  1.33s/it]\nLayout Predict:  25%|██▌       | 4/16 [00:05<00:15,  1.33s/it]\nLayout Predict:  38%|███▊      | 6/16 [00:08<00:13,  1.35s/it]\nLayout Predict:  50%|█████     | 8/16 [00:11<00:11,  1.40s/it]\nLayout Predict:  62%|██████▎   | 10/16 [00:13<00:08,  1.40s/it]\nLayout Predict:  75%|███████▌  | 12/16 [00:16<00:05,  1.38s/it]\nLayout Predict:  88%|████████▊ | 14/16 [00:19<00:02,  1.36s/it]\nLayout Predict: 100%|██████████| 16/16 [00:21<00:00,  1.34s/it]\nLayout Predict: 100%|██████████| 16/16 [00:21<00:00,  1.36s/it]\n\nVLM Predict:   0%|          | 0/4 [00:00<?, ?it/s]"
+  },
+  {
+    "tier": "advanced",
+    "status": "failed",
+    "return_code": 3221225477,
+    "elapsed_seconds": 33.81,
+    "log": "F:\\AI\\S4\\6industry_information_assistant\\industry_information_assistant\\EDU_Agent\\doc\\test\\outputs\\advanced.log",
+    "error_tail": "ort\n0.01.369.746 W load: control-looking token: 128247 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden\n0.01.923.026 W load_hparams: Qwen-VL models require at minimum 1024 image tokens to function correctly on grounding tasks\n0.01.923.032 W load_hparams: if you encounter problems with accuracy, try adding --image-min-tokens 1024\n0.01.923.033 W load_hparams: more info: https://github.com/ggml-org/llama.cpp/issues/16842\n\nggml_vulkan: Device memory allocation of size 280056832 failed.\nggml_vulkan: vk::Device::allocateMemory: ErrorOutOfDeviceMemory\n0.03.062.575 E ggml_gallocr_reserve_n_impl: failed to allocate Vulkan1 buffer of size 280056832\n\u001b[32m2026-09-21 15:50:58.610\u001b[0m | \u001b[1mINFO    \u001b[0m | \u001b[36mmineru.model.vlm.runtime\u001b[0m:\u001b[36m_create_model\u001b[0m:\u001b[36m348\u001b[0m - \u001b[1mget llama-cpp-engine predictor cost: 3.16s\u001b[0m\n\u001b[32m2026-09-21 15:50:58.610\u001b[0m | \u001b[1mINFO    \u001b[0m | \u001b[36mmineru.backend.analysis.pdf.window\u001b[0m:\u001b[36m_log_processing_window_plan\u001b[0m:\u001b[36m118\u001b[0m - \u001b[1mHybrid processing-window run. page_count=16, window_size=64, total_windows=1\u001b[0m\n\u001b[32m2026-09-21 15:51:01.427\u001b[0m | \u001b[1mINFO    \u001b[0m | \u001b[36mmineru.backend.analysis.pdf.window\u001b[0m:\u001b[36m_log_processing_window\u001b[0m:\u001b[36m126\u001b[0m - \u001b[1mHybrid processing window 1/1: pages 1-16/16 (16 pages)\u001b[0m\n\nLayout Predict:   0%|          | 0/16 [00:00<?, ?it/s]\nLayout Predict:  12%|█▎        | 2/16 [00:02<00:15,  1.09s/it]\nLayout Predict:  25%|██▌       | 4/16 [00:04<00:13,  1.11s/it]\nLayout Predict:  38%|███▊      | 6/16 [00:06<00:11,  1.12s/it]\nLayout Predict:  50%|█████     | 8/16 [00:08<00:09,  1.13s/it]\nLayout Predict:  62%|██████▎   | 10/16 [00:11<00:06,  1.12s/it]\nLayout Predict:  75%|███████▌  | 12/16 [00:13<00:04,  1.14s/it]\nLayout Predict:  88%|████████▊ | 14/16 [00:15<00:02,  1.12s/it]\nLayout Predict: 100%|██████████| 16/16 [00:17<00:00,  1.12s/it]\nLayout Predict: 100%|██████████| 16/16 [00:17<00:00,  1.12s/it]\n\nTwo Step Extraction:   0%|          | 0/16 [00:00<?, ?it/s]"
+  }
+]
